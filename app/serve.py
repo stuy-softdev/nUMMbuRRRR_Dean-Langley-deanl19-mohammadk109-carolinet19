@@ -17,6 +17,7 @@ from flask import url_for
 # These don't exist, make them
 # import functions
 # import build_db
+import api
 
 app = Flask(__name__)
 app.secret_key = os.urandom(32)
