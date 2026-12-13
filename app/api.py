@@ -8,6 +8,8 @@ import requests
 import time
 
 
+# Getting the track previews
+
 def get_track_preview(query: str) -> dict | None:
   resp = requests.get(
       "https://api.deezer.com/search",
@@ -16,8 +18,16 @@ def get_track_preview(query: str) -> dict | None:
   )
   resp.raise_for_status()
   results = resp.json().get("data", [])
-  if not results:
+  if results is None:
     return None
+
+  track = results[0]
+  return {
+      "title": track["title"],
+      "artist": track["artist"]["name"],
+      "duration": track["duration"],
+      "preview_url": track["preview"],
+  }
 
   track = results[0]
   return {
@@ -32,17 +42,21 @@ def get_track_preview(query: str) -> dict | None:
 def search_lrclib(query: str) -> str:
     return f"https://lrclib.net/api/search?q={ query }"
 
-def getLyrics(song_name: str, artist_name: str) -> str:
-    URL: str = search_lrclib(song_name)
+def getLyrics(track_name: str, artist_name: str) -> str:
+    URL: str = search_lrclib(track_name)
     req: Request = urllib.request.Request(
         URL, headers={"User-Agent": "Mozilla/5.0"}
     )
+
+    # Declare lyrics here so it's in function scope
     lyrics: str = None
     with urllib.request.urlopen(req) as response:
         search = json.loads(response.read().decode("utf-8"))
+        
+        # Search for the specific song
         for song in search:
-            if(song['trackName'] == song_name):
-                if(not lyrics):
+            if(song['trackName'] == track_name):
+                if(lyrics is None):
                     lyrics = song['plainLyrics']
                 if(song['artistName'] == artist_name):
                     lyrics = song['plainLyrics']
@@ -51,3 +65,5 @@ def getLyrics(song_name: str, artist_name: str) -> str:
 
 if __name__ == "__main__":
     print(getLyrics("Buffer", "Empty old City"))
+    print(get_track_preview("Buffer"))
+    
