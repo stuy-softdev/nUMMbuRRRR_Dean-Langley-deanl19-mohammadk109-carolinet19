@@ -15,6 +15,11 @@ def universal_normalize(text: str) -> str:
     # 3. A second NFKC ensures any newly folded characters are also canonical
     return unicodedata.normalize('NFKC', unicodedata.normalize('NFKC', text).casefold())
 
+# Finding playlists from spotify
+
+def cache_playlist(link: str):
+
+
 # Getting the track previews
 
 def get_track_preview(track_name: str, artist_name: str) -> dict | None:
