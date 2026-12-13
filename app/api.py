@@ -27,15 +27,17 @@ def get_track_preview(query: str) -> dict | None:
       "preview_url": track["preview"],
   }
 
+# Lyric searching functions
+
 def search_lrclib(query: str) -> str:
     return f"https://lrclib.net/api/search?q={ query }"
 
 def getLyrics(song_name: str, artist_name: str) -> str:
     URL: str = search_lrclib(song_name)
-    req: urllib.request.Request = urllib.request.Request(
+    req: Request = urllib.request.Request(
         URL, headers={"User-Agent": "Mozilla/5.0"}
     )
-    lyrics:str = None
+    lyrics: str = None
     with urllib.request.urlopen(req) as response:
         search = json.loads(response.read().decode("utf-8"))
         for song in search:
@@ -45,7 +47,7 @@ def getLyrics(song_name: str, artist_name: str) -> str:
                 if(song['artistName'] == artist_name):
                     lyrics = song['plainLyrics']
                     break
-    return lyrics
+    return lyrics or None
 
 if __name__ == "__main__":
     print(getLyrics("Buffer", "Empty old City"))
