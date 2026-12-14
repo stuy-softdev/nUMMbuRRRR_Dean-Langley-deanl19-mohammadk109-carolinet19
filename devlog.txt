@@ -9,7 +9,8 @@ Working on design doc.
 ##### `mohammadK -- 2026-12-11 13:08`
 Finished assigned sections on design doc.
 
-##### `firstL -- TIMESTAMP`
+##### `mohammadK -- 2026-12-14 12:52`
+Marks the end of my API work over the weekend. We can get song lyrics and short 30s previews of songs via API but haven't figured out Spotify yet.
 
 ##### `firstL -- TIMESTAMP`
 
