@@ -17,8 +17,8 @@ def universal_normalize(text: str) -> str:
 
 # Finding playlists from spotify
 
-def cache_playlist(link: str):
-
+def cache_playlist(link: str) -> None:
+    return
 
 # Getting the track previews
 
