@@ -2,6 +2,7 @@
 
 ##### `carolineT -- 2026-12-15 2:45`
 Changed devlog format so that newest entries are at the top
+Started work on db
 
 ##### `mohammadK -- 2026-12-14 12:52`
 Marks the end of my API work over the weekend. We can get song lyrics and short 30s previews of songs via API but haven't figured out Spotify yet.
