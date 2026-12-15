@@ -8,8 +8,8 @@ def init_db():
     c = db.cursor()
     c.execute("CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS artists (artist_id INTEGER PRIMARY KEY, name TEXT, country TEXT, picture_url TEXT)")
-    c.execute("CREATE TABLE IF NOT EXISTS songs (song_id INTEGER PRIMARY KEY)")
-    c.execute("CREATE TABLE IF NOT EXISTS rounds")
+    c.execute("CREATE TABLE IF NOT EXISTS songs (song_id INTEGER PRIMARY KEY, artist_id FOREIGN KEY, title TEXT, lyrics TEXT, preview_url TEXT)")
+    c.execute("CREATE TABLE IF NOT EXISTS rounds (round_id INTEGER PRIMARY KEY, user_id FOREIGN KEY, song_id FOREIGN KEY, guess TEXT, is_correct INTEGER, round_time TEXT)")
     db.commit()
     db.close()
 
