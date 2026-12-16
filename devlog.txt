@@ -5,6 +5,9 @@
 Talked with Ehan about what methods would be useful for db
 Worked on db
 
+##### `mohammadK -- 2026-12-16 13:59`
+Worked on refining API code and setting up API functions for db.py functions later.
+
 ##### `deanL -- 2026-12-16 10:07`
 reviewing design doc
 
