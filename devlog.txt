@@ -1,5 +1,8 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `mohammadK -- 2026-12-16 13:59`
+Worked on refining API code and setting up API functions for db.py functions later.
+
 ##### `deanL -- 2026-12-16 10:07`
 reviewing design doc
 
