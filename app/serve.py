@@ -26,7 +26,7 @@ app.secret_key = os.urandom(32)
 @app.route("/")
 def index():
 
-    return render_template("index.html", preview_url=api.get_track_preview("world's smallest violin", "AJR")['preview_url'])
+    return render_template("index.html", preview_url=api.get_track("world's smallest violin", "AJR")['preview'])
 
 # This function is going to be useful but we don't have functions.py so it doesn't work
 '''
@@ -42,7 +42,7 @@ def login():
 
         user_id = functions.check_login(username, password)
         if user_id is not None:
-            #clear old session before signing in as this user    
+            #clear old session before signing in as this user
             session.clear()
             session["user_id"] = user_id
             session["username"] = username
