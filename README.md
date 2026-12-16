@@ -11,8 +11,10 @@
 
 ## The team:
 
-## What is [proj name]?
-Put description here
+## 彌子瑕(mizixia)
+Music discovery and trivia games are often locked behind paid subscriptions, complex accounts, or rigid playlists that do not let groups play together casually. For music fans, musicians, or group leaders running an ice-breaker, there is no lightweight web app that combines short audio clips, lyrics, and artist background into a quick guessing loop while tracking personal progress over time.
+
+Our app solves this by pairing Deezer (song clips, titles, and artist photos), LRCLIB (lyrics), and MusicBrainz (artist country info) inside a Flask and SQLite web app. Players can hear a clip, submit a guess (with forgiving text normalization handled server-side), learn details about the artist afterward, and—when logged in via Flask sessions—view past rounds and scores to track improvement.
 
 ## Install guide
 ### First, clone the repository and load the requirements into a python virtual environment
