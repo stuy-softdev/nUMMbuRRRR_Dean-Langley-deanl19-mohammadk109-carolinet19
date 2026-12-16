@@ -8,6 +8,9 @@ import requests
 import time
 import unicodedata
 
+# Modules
+import db
+
 # Unicode normalize
 def universal_normalize(text: str) -> str:
     # 1. NFKC standardizes character widths, compatibility forms, and ligatures
@@ -17,12 +20,16 @@ def universal_normalize(text: str) -> str:
 
 # Finding playlists from spotify
 
-def cache_playlist(link: str) -> None:
-    return
+
+def cache_playlist(playlist: list[dict[str, str]]) -> None:
+    for entry in playlist:
+        track = get_track(song['title'], song['artist'])
+        # db.add_song(stuff)
+
 
 # Getting the track previews
 
-def get_track_preview(track_name: str, artist_name: str) -> dict | None:
+def get_track(track_name: str, artist_name: str) -> dict | None:
     response = requests.get(
         "https://api.deezer.com/search",
         params={"q": f"{track_name} {artist_name}".strip()},
@@ -42,12 +49,7 @@ def get_track_preview(track_name: str, artist_name: str) -> dict | None:
                 break
     print(track)
     if track is None: return None
-    return {
-        "title": track["title"],
-        "artist": track["artist"]["name"],
-        "duration": track["duration"],
-        "preview_url": track["preview"],
-    }
+    else: return track
 
 # Lyric searching functions
 
@@ -74,4 +76,3 @@ def getLyrics(track_name: str, artist_name: str) -> str | None:
 if __name__ == "__main__":
     print(getLyrics("Buffer", "Empty old City"))
     print(get_track_preview("Buffer", "Empty old City"))
-    
