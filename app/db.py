@@ -48,3 +48,14 @@ def check_login(username, password):
     if row and row["password"] == password:
         return True
     return False
+
+'''
+data should be formatted in the following manner:
+    data[0] - artist_name
+    data[1] - song_name
+    data[2] - preview url
+    data[3] - lyrics
+This function should add all of these to the database.
+'''
+def add_song(data: list[str]) -> None:
+    return
