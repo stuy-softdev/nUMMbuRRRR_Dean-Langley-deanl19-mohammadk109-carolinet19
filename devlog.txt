@@ -1,5 +1,7 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `carolineT -- 2026-12-16 10:04`
+Finished all crucial/necessary functions in db.py
 
 ##### `carolineT -- 2026-12-16 2:46`
 Talked with Ehan about what methods would be useful for db
