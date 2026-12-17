@@ -25,7 +25,11 @@ app.secret_key = os.urandom(32)
 
 @app.route("/")
 def index():
-    return render_template("index.html", preview_url=api.get_track("world's smallest violin", "AJR")['preview'])
+    track_list = []
+    track_list.append(api.get_track("Bubble", "Yorushika"))
+    track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
+    track_list.append(api.get_track("Sunny", "Yorushika"))
+    return render_template("index.html", track_list=track_list)
 
 # This function is going to be useful but we don't have functions.py so it doesn't work
 '''
