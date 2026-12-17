@@ -1,7 +1,7 @@
 '''
 nUMMbuRRRR
 Main Ownership: 67diddyblud
-Description: handles flask and jinja coordination, along with
+Description: handles flask, js, and jinja coordination
 Time spent: 5h
 '''
 
