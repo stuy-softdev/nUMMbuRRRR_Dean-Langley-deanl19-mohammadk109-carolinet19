@@ -1,1 +1,85 @@
-no code yet
+'''
+nUMMbuRRRR
+Main Ownership: 67diddyblud
+Description: handles flask and jinja coordination, along with
+Time spent: 5h
+'''
+
+import os
+
+from flask import Flask
+from flask import redirect
+from flask import render_template
+from flask import request
+from flask import session
+from flask import url_for
+
+# These don't exist, make them
+# import functions
+# import build_db
+import api
+
+app = Flask(__name__)
+app.secret_key = os.urandom(32)
+
+
+@app.route("/")
+def index():
+    return render_template("index.html", preview_url=api.get_track("world's smallest violin", "AJR")['preview'])
+
+# This function is going to be useful but we don't have functions.py so it doesn't work
+'''
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        #spaces can be part of password but needs to be stripped from username
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        if not username or not password:
+            return render_template("login.html", error="Enter your username and password.", username=username)
+
+        user_id = functions.check_login(username, password)
+        if user_id is not None:
+            #clear old session before signing in as this user
+            session.clear()
+            session["user_id"] = user_id
+            session["username"] = username
+            return redirect(url_for("home"))
+        return render_template("login.html", error="Incorrect username or password.", username=username)
+
+    return render_template("login.html")
+'''
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("index"))
+
+
+# This function is going to be useful but we don't have functions.py so it doesn't work
+'''
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        if not username or not password.strip() or not confirm_password:
+            return render_template("register.html", error="Fill in all fields.", username=username)
+
+        if password != confirm_password:
+            return render_template("register.html", error="Passwords do not match.", username=username)
+
+        if not functions.user_registered(username, password):
+            return render_template("register.html", error="This username already exists.", username=username)
+
+        return redirect(url_for("login"))
+
+    return render_template("register.html")
+'''
+
+
+if __name__ == "__main__":
+    app.run()

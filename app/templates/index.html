@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tanop Oto</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+    <figure>
+        <audio controls src="{{ preview_url }}"></audio>
+    </figure>
+    <button id="play-btn" type="button">Play Clip</button>
+</body>
+</html>

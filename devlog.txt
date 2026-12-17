@@ -1,75 +1,28 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
-##### `mohammadK -- 2026-11-4 09:17`
-Added all initial files necessary for the project.
+##### `mohammadK -- 2026-12-16 10:07`
+Researched how to circumvent Spotify's annoyances and alternative methods for sourcing playlist. Devised a temporary solution with PM.
 
-##### `deanL -- 2026-12-10 8:37`
-Working on design doc.
+##### `INITIAL DD REVIEW -- 2026-11-5`
+...
+
+##### `carolineT -- 2026-12-15 14:45`
+Changed devlog format so that newest entries are at the top
+Started work on db
+
+##### `mohammadK -- 2026-12-14 12:52`
+Marks the end of my API work over the weekend. We can get song lyrics and short 30s previews of songs via API but haven't figured out Spotify yet.
 
 ##### `mohammadK -- 2026-12-11 13:08`
 Finished assigned sections on design doc.
 
-##### `firstL -- TIMESTAMP`
+##### `carolineT -- 2026-12-10 8:55`
+Worked on design doc
+
+##### `deanL -- 2026-12-10 8:37`
+Working on design doc.
+
+##### `mohammadK -- 2026-12-4 09:17`
+Added all initial files necessary for the project.
 
 ##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
-##### `firstL -- TIMESTAMP`
-
