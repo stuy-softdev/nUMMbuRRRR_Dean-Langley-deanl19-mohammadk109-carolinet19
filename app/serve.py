@@ -25,7 +25,8 @@ app.secret_key = os.urandom(32)
 
 @app.route("/")
 def index():
-
+    if request.method == "POST":
+        user_input = request.form["user_input"]
     return render_template("index.html", preview_url=api.get_track_preview("SPEED", "natori")['preview_url'])
 
 # This function is going to be useful but we don't have functions.py so it doesn't work
