@@ -1,0 +1,78 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Log In</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+
+    <h1>Log In</h1>
+
+    <div class="account-link">
+        <h1>No account?</h1>
+
+        <a href="{{url_for('register')}}">
+            <button type="button">Register!</button>
+        </a>
+    </div>
+
+    <form method="POST" action="{{url_for('login')}}">
+
+        <!-- {% if error %}
+            <p class="form-error">{{ error }}</p>
+        {% endif %} -->
+
+        <div class="form-row">
+            <label for="username">Username:</label>
+            <input id="username" type="text" name="username" value="{{ username | default('') }}" required>
+        </div>
+
+        <div class="form-row">
+            <label for="password">Password:</label>
+            <input id="password" type="password" name="password" required>
+        </div>
+
+        <button type="submit">Log In!</button>
+
+    </form>
+</body>
+</html>
+=======
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Log In</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+    <h1>Log In</h1>
+
+    <div class="account-link">
+        <h1>No account?</h1>
+
+        <a href="{{url_for('register')}}">
+            <button type="button">Register!</button>
+        </a>
+    </div>
+
+    <form method="POST" action="{{url_for('login')}}">
+
+        <div class="form-row">
+            <label for="username">Username:</label>
+            <input id="username" type="text" name="username" value="{{ username | default('') }}" required>
+        </div>
+
+        <div class="form-row">
+            <label for="password">Password:</label>
+            <input id="password" type="password" name="password" required>
+        </div>
+
+        <button type="submit">Log In!</button>
+
+    </form>
+</body>
+</html>
+>>>>>>> ef19857130bf50ec080a06857479e3c13b921ac6a7fd3504d5b463f6f0cd5d19
