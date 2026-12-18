@@ -27,7 +27,6 @@ app.secret_key = os.urandom(32)
 def index():
     if request.method == "POST":
         user_input = request.form["user_input"]
-    return render_template("index.html", preview_url=api.get_track_preview("SPEED", "natori")['preview_url'])
     track_list = []
     track_list.append(api.get_track("Bubble", "Yorushika"))
     track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
