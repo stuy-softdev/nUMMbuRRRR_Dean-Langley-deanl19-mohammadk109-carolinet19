@@ -2,10 +2,12 @@
 <html>
 <head>
     <title>彌子瑕</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <link rel="stylesheet" href="/static/css/style.css">
+    
 </head>
 
 <body>
+    <script src="static/js/main.js"></script>
     {% for track in track_list %}
         <figure>
             <audio controls src="{{ track['Preview'] }}"></audio>
