@@ -1,24 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
     <title>彌子瑕</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
-</head>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
 
-<body>
-    {% include "navbar.html" %}
+  <body>
+    <script src="static/js/main.js"></script>
+    {% for track in track_list %}
+    <figure>
+      <audio controls src="{{ track['Preview'] }}"></audio>
+    </figure>
+    {% endfor %}
 
     <h1 class="home-title">彌子瑕</h1>
 
     <div class="account-link index-actions">
-        <a href="{{url_for('login')}}">
-            <button type="button">Log In</button>
-        </a>
-        <a href="{{url_for('register')}}">
-            <button type="button">Register</button>
-        </a>
+      <a href="{{url_for('login')}}">
+        <button type="button">Log In</button>
+      </a>
+      <a href="{{url_for('register')}}">
+        <button type="button">Register</button>
+      </a>
     </div>
 
     {% include "footer.html" %}
-</body>
+  </body>
 </html>
