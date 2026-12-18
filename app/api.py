@@ -47,9 +47,15 @@ def get_track(track_name: str, artist_name: str) -> dict | None:
             if(song['artist']['name'].casefold() == artist_name.casefold()):
                 track = song
                 break
-    print(track)
-    if track is None: return None
-    else: return track
+    if track is not None:
+        return {
+            'Track_name': track['title'],
+            'Artist_name': track['artist']['name'],
+            'Preview': track['preview'],
+            'Art': track['album']['cover_big']
+        }
+
+    return None
 
 # Lyric searching functions
 

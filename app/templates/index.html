@@ -6,9 +6,11 @@
 </head>
 
 <body>
-    <figure>
-        <audio controls src="{{ preview_url }}"></audio>
-    </figure>
+    {% for track in track_list %}
+        <figure>
+            <audio controls src="{{ track['Preview'] }}"></audio>
+        </figure>
+    {% endfor %}
 
     <button id="play-btn" type="button">Play Clip</button>
 
