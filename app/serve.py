@@ -18,10 +18,13 @@ from flask import url_for
 # import functions
 # import build_db
 import api
+import db
+
 
 app = Flask(__name__)
 app.secret_key = os.urandom(32)
 
+db.init_db()
 
 @app.route("/")
 def index():
@@ -33,9 +36,7 @@ def index():
     track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
     track_list.append(api.get_track("Sunny", "Yorushika"))
     return render_template("index.html", track_list=track_list)
-  
-# This function is going to be useful but we don't have functions.py so it doesn't work
-'''
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -56,7 +57,7 @@ def login():
         return render_template("login.html", error="Incorrect username or password.", username=username)
 
     return render_template("login.html")
-'''
+
 
 @app.route("/logout")
 def logout():
@@ -64,8 +65,6 @@ def logout():
     return redirect(url_for("index"))
 
 
-# This function is going to be useful but we don't have functions.py so it doesn't work
-'''
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
@@ -85,8 +84,6 @@ def register():
         return redirect(url_for("login"))
 
     return render_template("register.html")
-'''
-
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
