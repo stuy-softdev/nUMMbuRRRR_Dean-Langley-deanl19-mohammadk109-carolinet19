@@ -1,7 +1,7 @@
 '''
 nUMMbuRRRR
 Main Ownership: 67diddyblud
-Description: handles flask and jinja coordination, along with
+Description: handles flask, js, and jinja coordination
 Time spent: 5h
 '''
 
@@ -25,12 +25,15 @@ app.secret_key = os.urandom(32)
 
 @app.route("/")
 def index():
+    if request.method == "POST":
+        user_input = request.form["user_input"]
+    return render_template("index.html", preview_url=api.get_track_preview("SPEED", "natori")['preview_url'])
     track_list = []
     track_list.append(api.get_track("Bubble", "Yorushika"))
     track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
     track_list.append(api.get_track("Sunny", "Yorushika"))
     return render_template("index.html", track_list=track_list)
-
+  
 # This function is going to be useful but we don't have functions.py so it doesn't work
 '''
 @app.route("/login", methods=["GET", "POST"])
