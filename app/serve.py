@@ -25,13 +25,7 @@ db.init_db()
 
 @app.route("/")
 def index():
-    if request.method == "POST":
-        user_input = request.form["user_input"]
-    track_list = []
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
-    track_list.append(api.get_track("Sunny", "Yorushika"))
-    return render_template("index.html", track_list=track_list)
+    return render_template("index.html")
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
