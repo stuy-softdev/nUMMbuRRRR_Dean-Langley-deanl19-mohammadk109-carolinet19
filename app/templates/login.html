@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title> LOGIN </title>
+  </head>
+  <body>
+    <h1>Login</h1>
+    <hr>
+    <form action="/login" method="POST">
+      <input type="text" name="username">
+      <input type="password" name="password">
+      <input type="submit" value="Login">
+    </form>
+    <h3> {{ error }} </h3>
+    <h1>Create an account</h1>
+    <hr>
+    <form action="/login" method="POST">
+      <input type="text" name="create_username">
+      <input type="password" name="create_password">
+    <input type="submit" value="Create account">
+    </form>
+  </body>
+</html>
