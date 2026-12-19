@@ -1,13 +1,14 @@
 '''
 nUMMbuRRRR
 Main Ownership: 67diddyblud
+Honorable mentions: Caroline
+Debugger: Ehan
 Description: handles flask, js, and jinja coordination
-Time spent: 5h
+Time spent: 30h (collectively)
 '''
 
 import os
 import db
-import json
 
 from flask import Flask
 from flask import redirect
@@ -25,68 +26,52 @@ app = Flask(__name__)
 app.secret_key = os.urandom(32)
 
 db.init_db()
-global correctAnswer
-correctAnswer = -1
-global currentSong
-currentSong = 0
 
 @app.route("/")
 def index():
     # If user is logged in, show the welcome/logout page
     if "username" in session:
-        return redirect(url_for("game"))
+        return render_template('home.html')
     else:
-        # Otherwise, show the landing page with the Login / Create account buttons
-        return render_template('login.html')
+    # Otherwise, show the landing page with the Login / Create account buttons
+        return render_template('index.html')
 
 @app.route("/home")
 def home():
-    return render_template("home.html")
+    # If user is logged in
+    if "username" in session:
+        return render_template('home.html')
+    else:
+    # Otherwise, show the landing page with the Login / Create account buttons
+        return render_template('index.html')
 
 @app.route("/game", methods=["GET", "POST"])
 def game():
-    global currentSong
-    global correctAnswer
+    # If user is logged in
+    if "username" not in session:
+        return render_template('index.html')
+    # Otherwise, load game
     track_list = []
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    songGuess = 0
-    if(request.method == "POST"):
-        songGuess = request.form.get("song-guess").strip()
-    if(songGuess):
-        print(f"songGuess{songGuess}")
-        print(f"currentSong:{currentSong}")
-        print(f"song:{track_list[currentSong]['Track_name']}")
-        correctAnswer = songGuess.lower() == track_list[currentSong]['Track_name'].lower()
-        print(f"comp:{correctAnswer}")
-        
-        currentSong+=1
-    # track_json = json.dumps(track_list)
-    # print(track_json)
-    # print(f"index:{currentSong}")
+    error: str = ""
 
-    return render_template("game.html",track=track_list[currentSong],correctAnswer = correctAnswer)
-
-'''
-@app.route("/")
-def index():
+    # Getting POST req (adding song)
     if request.method == "POST":
-        user_input = request.form["user_input"]
-    track_list = []
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
-    track_list.append(api.get_track("Sunny", "Yorushika"))
-    return render_template("index.html", track_list=track_list)
-'''
+        raw_input: str = request.form.get("playlist_input", "")
+        song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=1)]
+        if len(song_input) != 2 or not all(song_input):
+            error="Input song name and artist name as so: \"Song, Artist\""
+        track = api.get_track(song_input[0], song_input[1])
+        if track is None:
+            error="Could not find that song and artist."
+        db.add_song(track, session["user_id"])
+
+    # Load songs from db into track_list
+    track_list = db.getTracks(session["username"])
+
+    return render_template("game.html", error=error, track_list=track_list)
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    global currentSong
-    global correctAnswer
     if request.method == "POST":
         #spaces can be part of password but needs to be stripped from username
         username = request.form.get("username", "").strip()
@@ -101,8 +86,7 @@ def login():
             session.clear()
             session["user_id"] = user_id
             session["username"] = username
-            correctAnswer = -1
-            return redirect(url_for("game"))
+            return redirect(url_for("home"))
         return render_template("login.html", error="Incorrect username or password.", username=username)
 
     return render_template("login.html")
