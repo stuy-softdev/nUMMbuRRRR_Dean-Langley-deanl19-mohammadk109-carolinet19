@@ -15,54 +15,15 @@
     {% endfor %}
 
     <button id="play-btn" type="button">Play Clip</button>
-
-    <form method="POST">
-        <input type="text" name="playlist_input">
-        <button type="submit">Submit</button>
-    </form>
-
-    <!DOCTYPE html>
-<html>
-<head>
-    <title>彌子瑕</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
-</head>
-
-<body>
-    {% include "navbar.html" %}
-
-    {% for track in track_list %}
-        <figure>
-            <audio controls src="{{ track['Preview'] }}"></audio>
-        </figure>
-    {% endfor %}
-
-    <button id="play-btn" type="button">Play Clip</button>
-
-    <form method="POST">
-        <input type="text" name="playlist_input">
-        <button type="submit">Submit</button>
-    </form>
-
-    {%if track_checks%}
-        <h3>Track Information</h3>
-        <ul>
-            {%for item in track_checks%}
-                <li>
-                    {{item.field}}:
-                    {%if item.found%}
-                        <span>✓ Found</span>
-                    {%else%}
-                        <span>✗ Not found</span>
-                    {%endif%}
-                </li>
-            {%endfor%}
-        </ul>
+    
+    {%if error%}
+    <p class="error">{{error}}</p>
     {%endif%}
 
-    {%include "footer.html"%}
-</body>
-</html>
+    <form method="POST">
+        <input type="text" name="playlist_input">
+        <button type="submit">Submit</button>
+    </form>
 
     {%include "footer.html"%}
 </body>
