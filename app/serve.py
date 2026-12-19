@@ -46,6 +46,7 @@ def home():
         return render_template('index.html')
 
 
+
 @app.route("/game", methods=["GET", "POST"])
 def game():
     if "username" not in session:
@@ -53,37 +54,41 @@ def game():
 
     error = ""
 
-    # add song
+    if "answer" not in session:
+        track = api.get_random_track()
+
+        if track is None:
+            error = "Could not load a song. Please try again."
+            return render_template("game.html", track=None, error=error)
+
+        session["answer"] = track["Track_name"]
+        session["preview"] = track["Preview"]
+
     if request.method == "POST":
-        raw_input = request.form.get("playlist_input", "")
+        guess = request.form.get("guess", "").strip()
 
-        song_input = [
-            part.strip()
-            for part in raw_input.split(",", maxsplit=1)
-        ]
+        if not guess:
+            error = "Enter a guess!"
 
-        # cjeck input before accessing list
-        if len(song_input) != 2 or not all(song_input):
-            error = 'Input song and artist as: "Song, Artist"'
+        elif guess.casefold() == session["answer"].casefold():
+            error = "Correct! Loading another song..."
+
+            track = api.get_random_track()
+
+            if track is not None:
+                session["answer"] = track["Track_name"]
+                session["preview"] = track["Preview"]
 
         else:
-            track = api.get_track(song_input[0], song_input[1])
+            error = "Incorrect! Try again."
 
-            if track is None:
-                error = "Could not find that song and artist."
-
-            else:
-                db.add_song(track, session["user_id"])
-                error = "Track successfully added!"
-
-    track_list = db.getTracks(session["username"])
+    track = {"Preview": session["preview"]}
 
     return render_template(
         "game.html",
-        error=error,
-        track_list=track_list
+        track=track,
+        error=error
     )
-
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
