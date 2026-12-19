@@ -2,10 +2,12 @@
 <html>
 <head>
     <title>彌子瑕</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
 </head>
 
 <body>
+    {% include "navbar.html" %}
+
     {% for track in track_list %}
         <figure>
             <audio controls src="{{ track['Preview'] }}"></audio>
@@ -15,8 +17,10 @@
     <button id="play-btn" type="button">Play Clip</button>
 
     <form method="POST">
-        <input type="text" name="user_input">
+        <input type="text" name="playlist_input">
         <button type="submit">Submit</button>
     </form>
+
+    {% include "footer.html" %}
 </body>
 </html>

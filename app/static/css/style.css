@@ -1,0 +1,188 @@
+* {
+  color: #ffffff;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+.table-container {
+    width: 35%;
+}
+.center-container {
+    width: 20%;
+    text-align: center;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #e0e0e0;
+    border: 2px solid #888;
+}
+th, td {
+    border: 1px solid #aaa;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background-color: #0000aa;
+    color: white;
+}
+a {
+    color: #0000cc;
+    text-decoration: underline;
+}
+
+body {
+    flex-direction: column;
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    margin: 8px;
+    background-color: #2e1c43;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #eee;
+}
+
+textarea {
+    display: block;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    font: inherit;
+}
+
+.form-error {
+    color: #b00020;
+}
+
+button,
+select,
+textarea {
+    font-family: inherit;
+}
+
+input[type="password"] {
+    color:#000;
+    font-family: 'Arial', sans-serif;
+}
+
+input[type="text"] {
+    color: #000;
+}
+
+button,
+input[type="submit"] {
+    color: #000;
+    background-color: #7b468e;
+    border: 1px solid #000;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 10px 20px;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    box-shadow: inset -3px -3px #ea5f5f, inset 3px 3px #f4c2c2;
+}
+
+.home-title {
+    text-align: center;
+    font-size: 64px;
+    margin-top: 50px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+.home-buttons {
+    width: 50%;
+    margin-left: auto;
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.home-buttons button {
+    width: 250px;
+    height: 70px;
+    font-size: 24px;
+}
+
+.account-link {
+    position: absolute;
+    top: 75px;
+    right: 15%;
+    text-align: right;
+}
+
+.index-actions {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    width: min(70%, 700px);
+    margin: 120px auto 0;
+}
+
+.account-link button {
+    font-size: 24px;
+    padding: 10px 25px;
+}
+
+form {
+    color:#000;
+    margin-top: 30px;
+}
+
+.form-row {
+    color:#000;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.form-row label {
+    color:#000;
+    font-size: 18px;
+    font-weight: bold;
+    width: 180px;
+}
+
+.form-row input {
+    color:#000;
+    font-size: 16px;
+    padding: 3px;
+}
+
+form button {
+    font-size: 18px;
+    padding: 10px 20px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+
+    width: fit-content;
+    max-width: 90%;
+    margin: 40px auto 24px auto; /* Centers it with breathing room */
+    padding: 12px 24px;
+
+    background-color: #121212;
+    border: 1px solid #262626;
+    border-radius: 999px; /* Full pill shape */
+    font-size: 0.875rem;
+}

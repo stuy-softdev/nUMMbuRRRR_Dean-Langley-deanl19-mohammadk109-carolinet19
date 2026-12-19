@@ -2,7 +2,7 @@ from pprint import pp
 import urllib.request
 import urllib.parse
 import json
-import pycurl
+# import pycurl
 from io import BytesIO
 import requests
 import time
@@ -29,7 +29,7 @@ def cache_playlist(playlist: list[dict[str, str]]) -> None:
 
 # Getting the track previews
 
-def get_track(track_name: str, artist_name: str) -> dict | None:
+def get_track(track_name: str, artist_name: str) -> dict[str, str] | None:
     response = requests.get(
         "https://api.deezer.com/search",
         params={"q": f"{track_name} {artist_name}".strip()},
@@ -39,7 +39,7 @@ def get_track(track_name: str, artist_name: str) -> dict | None:
     results = response.json().get("data", [])
     if results is None:
         return None
-    track: dict = None
+    track: dict | None = None
     for song in results:
         if(song['title'].casefold() == track_name.casefold()):
             if(track is None):
