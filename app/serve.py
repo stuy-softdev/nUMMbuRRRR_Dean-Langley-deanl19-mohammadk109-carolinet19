@@ -27,6 +27,18 @@ app.secret_key = os.urandom(32)
 
 db.init_db()
 
+def check_track(track):
+    fields = ["Track_name", "Artist_name", "Preview", "Art"]
+    results = []
+
+    for field in fields:
+        found = track is not None and bool(track.get(field))
+        results.append({
+            "field": field,
+            "found": found
+        })
+    return results
+
 @app.route("/")
 def index():
     # If user is logged in, show the welcome/logout page
@@ -47,28 +59,51 @@ def home():
 
 @app.route("/game", methods=["GET", "POST"])
 def game():
-    # If user is logged in
     if "username" not in session:
-        return render_template('index.html')
-    # Otherwise, load game
-    track_list = []
-    error: str = ""
+        return render_template("index.html")
 
-    # Getting POST req (adding song)
+    error = ""
+    track_checks = []
+
+    # Getting POST request (adding song)
     if request.method == "POST":
-        raw_input: str = request.form.get("playlist_input", "")
-        song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=1)]
-        if len(song_input) != 2 or not all(song_input):
-            error="Input song name and artist name as so: \"Song, Artist\""
-        track = api.get_track(song_input[0], song_input[1])
-        if track is None:
-            error="Could not find that song and artist."
-        db.add_song(track, session["user_id"])
+        raw_input = request.form.get("playlist_input", "")
 
-    # Load songs from db into track_list
+        song_input = [
+            part.strip()
+            for part in raw_input.split(",", maxsplit=1)
+        ]
+
+        # check input before accessing the list
+        if len(song_input) != 2 or not all(song_input):
+            error = 'Input song and artist as: "Song, Artist"'
+
+        else:
+            track = api.get_track(song_input[0], song_input[1])
+
+            # check found information
+            track_checks = check_track(track)
+
+            if track is None:
+                error = "Could not find that song and artist."
+
+            # only save tracks with all required information
+            elif all(item["found"] for item in track_checks):
+                db.add_song(track, session["user_id"])
+                error = "Track successfully added!"
+
+            else:
+                error = "Track was found, but some information is missing."
+
+    # load songs from database
     track_list = db.getTracks(session["username"])
 
-    return render_template("game.html", error=error, track_list=track_list)
+    return render_template(
+        "game.html",
+        error=error,
+        track_list=track_list,
+        track_checks=track_checks
+    )
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
