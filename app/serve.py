@@ -17,6 +17,7 @@ from flask import url_for
 
 import api
 import db
+import functions
 
 
 app = Flask(__name__)
@@ -33,6 +34,7 @@ def index():
         # Otherwise, show the landing page with the Login / Create account buttons
         return render_template('login.html')
 
+<<<<<<< HEAD
 # '''
 # @app.route("/")
 # def index():
@@ -82,10 +84,35 @@ def login():
 #         #spaces can be part of password but needs to be stripped from username
 #         username = request.form.get("username", "").strip()
 #         password = request.form.get("password", "")
+=======
+@app.route("/home")
+def home():
+    return render_template("home.html")
+
+'''
+@app.route("/")
+def index():
+    if request.method == "POST":
+        user_input = request.form["user_input"]
+    track_list = []
+    track_list.append(api.get_track("Bubble", "Yorushika"))
+    track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
+    track_list.append(api.get_track("Sunny", "Yorushika"))
+    return render_template("index.html", track_list=track_list)
+'''
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        #spaces can be part of password but needs to be stripped from username
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+>>>>>>> main
 
 #         if not username or not password:
 #             return render_template("login.html", error="Enter your username and password.", username=username)
 
+<<<<<<< HEAD
 #         user_id = db.check_login(username, password)
 #         if user_id is not None:
 #             #clear old session before signing in as this user
@@ -94,6 +121,16 @@ def login():
 #             session["username"] = username
 #             return redirect(url_for("home"))
 #         return render_template("login.html", error="Incorrect username or password.", username=username)
+=======
+        user_id = functions.check_login(username, password)
+        if user_id is not None:
+            #clear old session before signing in as this user
+            session.clear()
+            session["user_id"] = user_id
+            session["username"] = username
+            return redirect(url_for("home"))
+        return render_template("login.html", error="Incorrect username or password.", username=username)
+>>>>>>> main
 
 #     return render_template("login.html")
 
@@ -117,8 +154,13 @@ def login():
 #         if password != confirm_password:
 #             return render_template("register.html", error="Passwords do not match.", username=username)
 
+<<<<<<< HEAD
 #         if not db.user_registered(username, password):
 #             return render_template("register.html", error="This username already exists.", username=username)
+=======
+        if not functions.user_registered(username, password):
+            return render_template("register.html", error="This username already exists.", username=username)
+>>>>>>> main
 
 #         return redirect(url_for("login"))
 
