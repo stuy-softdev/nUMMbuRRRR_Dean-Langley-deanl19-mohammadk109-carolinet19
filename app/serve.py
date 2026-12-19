@@ -15,10 +15,9 @@ from flask import request
 from flask import session
 from flask import url_for
 
-# These don't exist, make them
-# import functions
-# import build_db
 import api
+import db
+
 
 app = Flask(__name__)
 app.secret_key = os.urandom(32)
@@ -97,7 +96,7 @@ def login():
         return render_template("login.html", error="Incorrect username or password.", username=username)
 
     return render_template("login.html")
-'''
+
 
 @app.route("/logout")
 def logout():
@@ -105,8 +104,6 @@ def logout():
     return redirect(url_for("index"))
 
 
-# This function is going to be useful but we don't have functions.py so it doesn't work
-'''
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
@@ -120,14 +117,12 @@ def register():
         if password != confirm_password:
             return render_template("register.html", error="Passwords do not match.", username=username)
 
-        if not functions.user_registered(username, password):
+        if not db.user_registered(username, password):
             return render_template("register.html", error="This username already exists.", username=username)
 
         return redirect(url_for("login"))
 
     return render_template("register.html")
-'''
-
 
 if __name__ == "__main__":
     app.debug = True
