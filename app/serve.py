@@ -56,7 +56,7 @@ def login():
         if not username or not password:
             return render_template("login.html", error="Enter your username and password.", username=username)
 
-        user_id = db.check_login(username, password)
+        user_id = functions.check_login(username, password)
         if user_id is not None:
             #clear old session before signing in as this user
             session.clear()
@@ -87,7 +87,7 @@ def register():
         if password != confirm_password:
             return render_template("register.html", error="Passwords do not match.", username=username)
 
-        if not db.user_registered(username, password):
+        if not functions.user_registered(username, password):
             return render_template("register.html", error="This username already exists.", username=username)
 
         return redirect(url_for("login"))
