@@ -1,3 +1,7 @@
+* {
+  color: #ffffff;
+}
+
 h1 {
     text-align: center;
     margin-bottom: 40px;
@@ -36,9 +40,10 @@ a {
 }
 
 body {
-    font-family: Silkscreen, sans-serif;
+
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
     margin: 8px;
-    background-color: #a0a0a0;
+    background-color: #2e1c43;
 }
 
 .navbar {
@@ -69,22 +74,23 @@ textarea {
 }
 
 input[type="password"] {
-    font-family: Arial, sans-serif;
+    color:#000;
+    font-family: 'Arial', sans-serif;
 }
 
 button,
 input[type="submit"] {
     color: #000;
-    background-color: #999;
-    border: 3px solid #000;
-    border-radius: 0;
-    box-shadow: inset -3px -3px #444, inset 3px 3px #ccc;
+    background-color: #7b468e;
+    border: 1px solid #000;
+    border-radius: 12px;
     cursor: pointer;
+    padding: 10px 20px;
 }
 
 button:hover,
 input[type="submit"]:hover {
-    background-color: #888;
+    box-shadow: inset -3px -3px #ea5f5f, inset 3px 3px #f4c2c2;
 }
 
 .home-title {
@@ -130,10 +136,12 @@ input[type="submit"]:hover {
 }
 
 form {
+    color:#000;
     margin-top: 30px;
 }
 
 .form-row {
+    color:#000;
     margin-bottom: 15px;
     display: flex;
     align-items: center;
@@ -146,6 +154,7 @@ form {
 }
 
 .form-row input {
+    color:#000;
     font-size: 16px;
     padding: 3px;
 }
