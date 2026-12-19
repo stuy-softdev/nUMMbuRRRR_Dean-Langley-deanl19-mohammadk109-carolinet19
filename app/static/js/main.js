@@ -1,20 +1,29 @@
-// const { createElement } = require("react");
+//first check previous answer data
+//we will also need to check the start button later
+if (prevAnswerData != -1) {
+  console.log(prevAnswerData);
+  //check if its right or wrong 0 || 1
+  if (prevAnswerData == "True") {
+    //wrong display sad face or something
+    console.log("correct");
+  } else {
+    //right display happy
+    console.log("wrong");
+  }
+}
 
-// elementsList = document.getElementsByTagName("audio");
-// document.body.insertBefore(newDiv, currentDiv);
+// function run() {
+//   console.log("windowload");
+// }
 
-// console.log(elementsList);
+aud = new Audio(trackLink);
+buttonNode = document.getElementById("play-btn");
+console.log(buttonNode);
+document.body.insertBefore(aud, buttonNode);
 
-title = document.getElementById("home-title");
+buttonNode.addEventListener("click", () => playMusic());
 
-link =
-  "https://cdnt-preview.dzcdn.net/api/1/1/3/0/6/0/306ebd961532fcb40f683c41402e4271.mp3?hdnea=exp=1797641333~acl=/api/1/1/3/0/6/0/306ebd961532fcb40f683c41402e4271.mp3*~data=user_id=0,application_id=42~hmac=f4c4df657585740b6a5c78089a8886467c659b3844f90bda7d424dff92386eb0";
-aud = new Audio(link);
-
-document.body.insertBefore(aud, title);
-
-function func() {}
-aud.addEventListener("canplaythrough", (func) => {
-  aud.remove();
-  // aud.play().catch(console.log);
-});
+function playMusic() {
+  // console.log("hi");
+  aud.play();
+}

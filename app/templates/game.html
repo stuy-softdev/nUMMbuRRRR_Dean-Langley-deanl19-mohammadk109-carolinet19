@@ -1,22 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
     <title>彌子瑕</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
-</head>
+    <link rel="stylesheet" href="static/css/style.css" />
+  </head>
 
-<body>
-    {% for track in track_list %}
-        <figure>
-            <audio controls src="{{ track['Preview'] }}"></audio>
-        </figure>
-    {% endfor %}
+  <body>
+    <!-- {% for track in track_list %}
+    <figure>
+      <audio controls src="{{ track['Preview'] }}"></audio>
+    </figure>
+    {% endfor %} -->
 
     <button id="play-btn" type="button">Play Clip</button>
 
     <form method="POST">
-        <input type="text" name="user_input">
-        <button type="submit">Submit</button>
+      <input type="text" name="song-guess" />
+      <button type="submit">Submit</button>
     </form>
-</body>
+    <script>
+      const trackLink = "{{track['Preview']}}";
+      const prevAnswerData = "{{correctAnswer}}";
+      console.log("prevAnswerData:" + prevAnswerData);
+      //   const trackList = text.split(";");
+    </script>
+    <script src="static/js/main.js"></script>
+  </body>
 </html>
