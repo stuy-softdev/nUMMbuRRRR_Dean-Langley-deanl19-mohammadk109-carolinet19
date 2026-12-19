@@ -1,5 +1,8 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `deanL` -- 2026-12-19 3:09
+minor changes to the design pdf
+
 ##### `deanL` -- 2026-12-19 3:05
 js is working, but doesn't have visuals yet, we can cycle through a song list now an ddetermine if a users input is correct
 
