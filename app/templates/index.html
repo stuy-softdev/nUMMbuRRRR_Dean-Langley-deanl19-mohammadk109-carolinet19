@@ -6,7 +6,9 @@
   </head>
 
   <body>
-    <script src="static/js/main.js"></script>
+    <script src="static/js/main.js">
+      const tracksList ="{{track_list}}"
+    </script>
     {% for track in track_list %}
     <figure class="wrapper">
       <audio controls class="audio" src="{{ track['Preview'] }}"></audio>

@@ -33,17 +33,17 @@ def index():
         # Otherwise, show the landing page with the Login / Create account buttons
         return render_template('login.html')
 
-'''
-@app.route("/")
-def index():
-    if request.method == "POST":
-        user_input = request.form["user_input"]
-    track_list = []
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
-    track_list.append(api.get_track("Sunny", "Yorushika"))
-    return render_template("index.html", track_list=track_list)
-'''
+# '''
+# @app.route("/")
+# def index():
+#     if request.method == "POST":
+#         user_input = request.form["user_input"]
+#     track_list = []
+#     track_list.append(api.get_track("Bubble", "Yorushika"))
+#     track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
+#     track_list.append(api.get_track("Sunny", "Yorushika"))
+#     return render_template("index.html", track_list=track_list)
+# '''
 
 # This function is going to be useful but we don't have functions.py so it doesn't work
 
@@ -75,55 +75,56 @@ def login():
     return render_template("index.html")
 
 
-'''
-@app.route("/login", methods=["GET", "POST"])
-def login():
-    if request.method == "POST":
-        #spaces can be part of password but needs to be stripped from username
-        username = request.form.get("username", "").strip()
-        password = request.form.get("password", "")
+# '''
+# @app.route("/login", methods=["GET", "POST"])
+# def login():
+#     if request.method == "POST":
+#         #spaces can be part of password but needs to be stripped from username
+#         username = request.form.get("username", "").strip()
+#         password = request.form.get("password", "")
 
-        if not username or not password:
-            return render_template("login.html", error="Enter your username and password.", username=username)
+#         if not username or not password:
+#             return render_template("login.html", error="Enter your username and password.", username=username)
 
-        user_id = db.check_login(username, password)
-        if user_id is not None:
-            #clear old session before signing in as this user
-            session.clear()
-            session["user_id"] = user_id
-            session["username"] = username
-            return redirect(url_for("home"))
-        return render_template("login.html", error="Incorrect username or password.", username=username)
+#         user_id = db.check_login(username, password)
+#         if user_id is not None:
+#             #clear old session before signing in as this user
+#             session.clear()
+#             session["user_id"] = user_id
+#             session["username"] = username
+#             return redirect(url_for("home"))
+#         return render_template("login.html", error="Incorrect username or password.", username=username)
 
-    return render_template("login.html")
-
-
-@app.route("/logout")
-def logout():
-    session.clear()
-    return redirect(url_for("index"))
+#     return render_template("login.html")
 
 
-@app.route("/register", methods=["GET", "POST"])
-def register():
-    if request.method == "POST":
-        username = request.form.get("username", "").strip()
-        password = request.form.get("password", "")
-        confirm_password = request.form.get("confirm_password", "")
+# @app.route("/logout")
+# def logout():
+#     session.clear()
+#     return redirect(url_for("index"))
 
-        if not username or not password.strip() or not confirm_password:
-            return render_template("register.html", error="Fill in all fields.", username=username)
 
-        if password != confirm_password:
-            return render_template("register.html", error="Passwords do not match.", username=username)
+# @app.route("/register", methods=["GET", "POST"])
+# def register():
+#     if request.method == "POST":
+#         username = request.form.get("username", "").strip()
+#         password = request.form.get("password", "")
+#         confirm_password = request.form.get("confirm_password", "")
 
-        if not db.user_registered(username, password):
-            return render_template("register.html", error="This username already exists.", username=username)
+#         if not username or not password.strip() or not confirm_password:
+#             return render_template("register.html", error="Fill in all fields.", username=username)
 
-        return redirect(url_for("login"))
+#         if password != confirm_password:
+#             return render_template("register.html", error="Passwords do not match.", username=username)
 
-    return render_template("register.html")
+#         if not db.user_registered(username, password):
+#             return render_template("register.html", error="This username already exists.", username=username)
 
-if __name__ == "__main__":
-    app.debug = True
-    app.run()
+#         return redirect(url_for("login"))
+
+#     return render_template("register.html")
+
+# if __name__ == "__main__":
+#     app.debug = True
+#     app.run()
+# '''
