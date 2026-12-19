@@ -1,5 +1,8 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `deanL` -- 2026-12-19 3:05
+js is working, but doesn't have visuals yet, we can cycle through a song list now an ddetermine if a users input is correct
+
 ##### `mohammadK -- 2026-12-19 10:44`
 Added some temporary css, made sure all the html somewhat worked, and made sure the fully merged serve.py actually works. Added a play button and made it so that songs get added to DB instead of tracklist (caching).
 
