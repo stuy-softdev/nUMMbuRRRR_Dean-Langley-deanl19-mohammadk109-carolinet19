@@ -27,12 +27,7 @@ db.init_db()
 
 @app.route("/")
 def index():
-    # If user is logged in, show the welcome/logout page
-    if "username" in session:
-        return render_template('index.html')
-    else:
-        # Otherwise, show the landing page with the Login / Create account buttons
-        return render_template('login.html')
+    return render_template('index.html')
 
 @app.route("/home")
 def home():

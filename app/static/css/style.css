@@ -40,7 +40,7 @@ a {
 }
 
 body {
-
+    flex-direction: column;
     font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
     margin: 8px;
     background-color: #2e1c43;
@@ -166,6 +166,18 @@ form button {
 }
 
 .footer {
-    text-align: center;
-    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+
+    width: fit-content;
+    max-width: 90%;
+    margin: 40px auto 24px auto; /* Centers it with breathing room */
+    padding: 12px 24px;
+
+    background-color: #121212;
+    border: 1px solid #262626;
+    border-radius: 999px; /* Full pill shape */
+    font-size: 0.875rem;
 }
