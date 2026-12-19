@@ -16,6 +16,7 @@ def init_db() -> None:
     c.execute("CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS artists (artist_id INTEGER PRIMARY KEY, name TEXT UNIQUE, picture_url TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS songs (song_id INTEGER PRIMARY KEY, artist_id INTEGER REFERENCES artists(artist_id), title TEXT, lyrics TEXT, preview_url TEXT)")
+    c.execute("CREATE TABLE IF NOT EXISTS user_songs (user_id INTEGER REFERENCES users(user_id), song_id INTEGER REFERENCES songs(song_id), UNIQUE (user_id, song_id))")
     c.execute("CREATE TABLE IF NOT EXISTS rounds (round_id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(user_id), song_id INTEGER REFERENCES songs(song_id), guess TEXT, is_correct INTEGER, round_time TEXT)")
     artist_columns = {row[1] for row in c.execute("PRAGMA table_info(artists)").fetchall()}
     if "country" in artist_columns:
@@ -109,7 +110,7 @@ def add_artist(name: str, picture_url: str | None) -> int:
     db.close()
     return artist_id
 
-def add_song(data: dict[str, str]) -> None:
+def add_song_old(data: dict[str, str]) -> None:
     """Fetch lyrics and add a song and its artist to the database.
 
     Parameters:
@@ -128,6 +129,43 @@ def add_song(data: dict[str, str]) -> None:
         "INSERT INTO songs (artist_id, title, lyrics, preview_url) VALUES (?, ?, ?, ?)",
         (artist_id, data["Track_name"], lyrics, data["Preview"]),
     )
+    db.commit()
+    db.close()
+
+def add_song(data: dict[str, str], user_id: int) -> None:
+    """Fetch lyrics, add a song and its artist if they are new, and link the song to a user.
+
+    Parameters:
+        data (dict[str, str]): Track data returned by api.get_track.
+        user_id (int): ID of the user adding the song.
+
+    Returns:
+        None
+    """
+    import api
+
+    artist_id = add_artist(data["Artist_name"], data["Art"])
+    db = sqlite3.connect(DB_FILE)
+    c = db.cursor()
+
+    # checks if song is already saved
+    c.execute("SELECT song_id FROM songs WHERE artist_id = ? AND title = ?", (artist_id, data["Track_name"]))
+    row = c.fetchone()
+    if row:
+        song_id = row[0]
+    else:
+        lyrics = api.getLyrics(data["Track_name"], data["Artist_name"])
+        c.execute(
+            "INSERT INTO songs (artist_id, title, lyrics, preview_url) VALUES (?, ?, ?, ?)",
+            (artist_id, data["Track_name"], lyrics, data["Preview"]),
+        )
+        song_id = c.lastrowid
+
+    # link it to the user, unless they already added it
+    c.execute("SELECT 1 FROM user_songs WHERE user_id = ? AND song_id = ?", (user_id, song_id))
+    if c.fetchone() is None:
+        c.execute("INSERT INTO user_songs (user_id, song_id) VALUES (?, ?)", (user_id, song_id))
+
     db.commit()
     db.close()
 
@@ -156,6 +194,30 @@ def get_song(song_id: int) -> dict[str, str | None] | None:
         return dict(zip(("Track_name", "Artist_name", "Preview", "Art", "Lyrics"), row))
     else:
         return None
+
+def getTracks(username: str) -> list[dict]:
+    """Fetch every track a user has added.
+
+    Parameters:
+        username (str): Username of the user whose tracks to fetch.
+
+    Returns:
+        list[dict]: The user's tracks in the same format as get_song, or an empty list if the user does not exist.
+    """
+    user_id = get_user_id(username)
+    if user_id is None:
+        return []
+
+    db = sqlite3.connect(DB_FILE)
+    c = db.cursor()
+    c.execute("SELECT song_id FROM user_songs WHERE user_id = ?", (user_id,))
+    rows = c.fetchall()
+    db.close()
+
+    tracks = []
+    for row in rows:
+        tracks.append(get_song(row[0]))
+    return tracks
 
 def get_random_song(user_id: int | None = None) -> dict | None:
     """Fetch a random song, optionally excluding songs played by a user.

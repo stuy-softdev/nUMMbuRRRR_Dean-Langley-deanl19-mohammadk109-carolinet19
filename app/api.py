@@ -2,7 +2,7 @@ from pprint import pp
 import urllib.request
 import urllib.parse
 import json
-import pycurl
+# import pycurl
 from io import BytesIO
 import requests
 import time

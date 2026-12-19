@@ -63,10 +63,10 @@ def game():
         track = api.get_track(song_input[0], song_input[1])
         if track is None:
             error="Could not find that song and artist."
-        db.add_song(track)
+        db.add_song(track, session["user_id"])
 
     # Load songs from db into track_list
-    
+    track_list = db.getTracks(session["username"])
 
     return render_template("game.html", error=error, track_list=track_list)
 
