@@ -2,7 +2,6 @@
     <strong>Book & Quill</strong>
     {% if session.get('user_id') %}
         <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('storyNew') }}">Create a story</a>
         <a href="{{ url_for('logout') }}">Log out</a>
     {% else %}
         <a href="{{ url_for('index') }}">Home</a>

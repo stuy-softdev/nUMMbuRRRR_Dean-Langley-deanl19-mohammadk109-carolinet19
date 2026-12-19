@@ -6,6 +6,8 @@
 </head>
 
 <body>
+    {% include "navbar.html" %}
+
     {% for track in track_list %}
         <figure>
             <audio controls src="{{ track['Preview'] }}"></audio>
@@ -18,5 +20,7 @@
         <input type="text" name="user_input">
         <button type="submit">Submit</button>
     </form>
+
+    {% include "footer.html" %}
 </body>
 </html>
