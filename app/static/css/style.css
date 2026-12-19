@@ -78,6 +78,10 @@ input[type="password"] {
     font-family: 'Arial', sans-serif;
 }
 
+input[type="text"] {
+    color: #000;
+}
+
 button,
 input[type="submit"] {
     color: #000;
@@ -149,6 +153,7 @@ form {
 }
 
 .form-row label {
+    color:#000;
     font-size: 18px;
     font-weight: bold;
     width: 180px;
