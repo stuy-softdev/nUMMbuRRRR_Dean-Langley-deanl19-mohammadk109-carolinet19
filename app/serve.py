@@ -34,6 +34,10 @@ def index():
         # Otherwise, show the landing page with the Login / Create account buttons
         return render_template('login.html')
 
+@app.route("/home")
+def home():
+    return render_template("home.html")
+
 '''
 @app.route("/")
 def index():

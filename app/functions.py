@@ -1,7 +1,7 @@
 import sqlite3
 from pathlib import Path
 
-DB_FILE: Path = Path(__file__).parent / "music.db"
+DB_FILE: Path = Path("music.db")
 
 def connect() -> sqlite3.Connection:
     """Open the database with foreign keys turned on.
