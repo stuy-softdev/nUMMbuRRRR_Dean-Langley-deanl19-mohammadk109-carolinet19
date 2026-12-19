@@ -18,7 +18,6 @@ from flask import session
 from flask import url_for
 
 import api
-import db
 import functions
 
 
@@ -47,6 +46,8 @@ def home():
 
 
 
+
+
 @app.route("/game", methods=["GET", "POST"])
 def game():
     if "username" not in session:
@@ -54,12 +55,17 @@ def game():
 
     error = ""
 
-    if "answer" not in session:
-        track = api.get_random_track()
+    tracklist = api.get_tracklist()
 
-        if track is None:
-            error = "Could not load a song. Please try again."
-            return render_template("game.html", track=None, error=error)
+    if not tracklist:
+        return render_template(
+            "game.html",
+            track=None,
+            error="Could not load any songs. Please try again."
+        )
+
+    if "answer" not in session:
+        track = functions.get_random_track(tracklist)
 
         session["answer"] = track["Track_name"]
         session["preview"] = track["Preview"]
@@ -71,16 +77,15 @@ def game():
             error = "Enter a guess!"
 
         elif guess.casefold() == session["answer"].casefold():
-            error = "Correct! Loading another song..."
+            error = "Correct! Loading another song."
 
-            track = api.get_random_track()
+            track = functions.get_random_track(tracklist)
 
-            if track is not None:
-                session["answer"] = track["Track_name"]
-                session["preview"] = track["Preview"]
+            session["answer"] = track["Track_name"]
+            session["preview"] = track["Preview"]
 
         else:
-            error = "Incorrect! Try again."
+            error = "Wrong! Try again."
 
     track = {"Preview": session["preview"]}
 
@@ -89,6 +94,7 @@ def game():
         track=track,
         error=error
     )
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
