@@ -8,12 +8,12 @@
   <body>
     <script src="static/js/main.js"></script>
     {% for track in track_list %}
-    <figure>
-      <audio controls src="{{ track['Preview'] }}"></audio>
+    <figure class="wrapper">
+      <audio controls class="audio" src="{{ track['Preview'] }}"></audio>
     </figure>
     {% endfor %}
 
-    <h1 class="home-title">彌子瑕</h1>
+    <h1 id="home-title" class="home-title">彌子瑕</h1>
 
     <div class="account-link index-actions">
       <a href="{{url_for('login')}}">
