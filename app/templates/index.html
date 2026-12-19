@@ -6,17 +6,19 @@
 </head>
 
 <body>
-    {% for track in track_list %}
-        <figure>
-            <audio controls src="{{ track['Preview'] }}"></audio>
-        </figure>
-    {% endfor %}
+    {% include "navbar.html" %}
 
-    <button id="play-btn" type="button">Play Clip</button>
+    <h1 class="home-title">彌子瑕</h1>
 
-    <form method="POST">
-        <input type="text" name="user_input">
-        <button type="submit">Submit</button>
-    </form>
+    <div class="account-link index-actions">
+        <a href="{{url_for('login')}}">
+            <button type="button">Log In</button>
+        </a>
+        <a href="{{url_for('register')}}">
+            <button type="button">Register</button>
+        </a>
+    </div>
+
+    {% include "footer.html" %}
 </body>
 </html>

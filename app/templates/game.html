@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>彌子瑕</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+
+<body>
+    {% for track in track_list %}
+        <figure>
+            <audio controls src="{{ track['Preview'] }}"></audio>
+        </figure>
+    {% endfor %}
+
+    <button id="play-btn" type="button">Play Clip</button>
+
+    <form method="POST">
+        <input type="text" name="user_input">
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
