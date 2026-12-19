@@ -52,20 +52,23 @@ def game():
         return render_template('index.html')
     # Otherwise, load game
     track_list = []
+    error: str = ""
 
     # Getting POST req (adding song)
     if request.method == "POST":
         raw_input: str = request.form.get("playlist_input", "")
-        if(len(raw_input) < 2):
-            return render_template("game.html", error="Input song name and artist name as so: \"Song, Artist\"", track_list=track_list)
-        input: list[str] = [s.strip() for s in raw_input.split(",")]
-        track_list.append(api.get_track(input[0], input[1]))
+        song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=1)]
+        if len(song_input) != 2 or not all(song_input):
+            error="Input song name and artist name as so: \"Song, Artist\""
+        track = api.get_track(song_input[0], song_input[1])
+        if track is None:
+            error="Could not find that song and artist."
+        db.add_song(track)
 
-    # Extras
-    track_list.append(api.get_track("Bubble", "Yorushika"))
-    track_list.append(api.get_track("Beyond the clouds, only me downwind", "Yorushika"))
-    track_list.append(api.get_track("Sunny", "Yorushika"))
-    return render_template("game.html", track_list=track_list)
+    # Load songs from db into track_list
+    
+
+    return render_template("game.html", error=error, track_list=track_list)
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
