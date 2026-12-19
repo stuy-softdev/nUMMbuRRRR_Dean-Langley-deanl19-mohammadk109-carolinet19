@@ -6,6 +6,8 @@
   </head>
 
   <body>
+    {% include "navbar.html" %}
+
     <!-- {% for track in track_list %}
     <figure>
       <audio controls src="{{ track['Preview'] }}"></audio>
@@ -25,5 +27,7 @@
       //   const trackList = text.split(";");
     </script>
     <script src="static/js/main.js"></script>
+    
+    {% include "footer.html" %}
   </body>
 </html>
