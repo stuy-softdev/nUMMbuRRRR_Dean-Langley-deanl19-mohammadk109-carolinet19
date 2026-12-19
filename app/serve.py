@@ -25,7 +25,6 @@ import functions
 app = Flask(__name__)
 app.secret_key = os.urandom(32)
 
-db.init_db()
 
 @app.route("/")
 def index():
@@ -57,18 +56,20 @@ def game():
     # Getting POST req (adding song)
     if request.method == "POST":
         raw_input: str = request.form.get("playlist_input", "")
-        song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=1)]
+        song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=2)]
         if len(song_input) != 2 or not all(song_input):
-            error="Input song name and artist name as so: \"Song, Artist\""
+            error+="Input song name and artist name as so: \"Song, Artist\"\n"
         track = api.get_track(song_input[0], song_input[1])
         if track is None:
-            error="Could not find that song and artist."
+            error+="Could not find that song and artist.\n"
         db.add_song(track, session["user_id"])
 
     # Load songs from db into track_list
     track_list = db.getTracks(session["username"])
+    # This needs to be replaced with a function call that gets a random songs
+    random_track = track_list[0]
 
-    return render_template("game.html", error=error, track_list=track_list)
+    return render_template("game.html", error=error, track_list=track_list, track=random_track)
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -86,6 +87,7 @@ def login():
             session.clear()
             session["user_id"] = user_id
             session["username"] = username
+            db.add_song(api.get_track("sunny", "yorushika"), session["user_id"])
             return redirect(url_for("home"))
         return render_template("login.html", error="Incorrect username or password.", username=username)
 
@@ -119,5 +121,6 @@ def register():
     return render_template("register.html")
 
 if __name__ == "__main__":
+    db.init_db()
     app.debug = True
     app.run()
