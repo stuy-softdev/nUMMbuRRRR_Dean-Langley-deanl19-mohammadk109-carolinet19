@@ -1,5 +1,13 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `carolineT -- 2026-12-18 2:48`
+Reviewed db.py
+Worked on flask login
+
+##### `mohammadK -- 2026-12-17 9:13`
+dp.py was not in agreement with api.py so I created documentation and made sure everything
+is aligned with api.py. The app runs as is and db.py functions do not error.
+
 ##### `carolineT -- 2026-12-16 10:04`
 Finished all crucial/necessary functions in db.py
 

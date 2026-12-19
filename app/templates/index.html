@@ -1,15 +1,25 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Tanop Oto</title>
+    <title>彌子瑕</title>
     <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
     
 </head>
 
 <body>
-    <figure>
-        <audio controls src="{{ preview_url }}"></audio>
-    </figure>
-    <button id="play-btn" type="button">Play Clip</button>
+    {% include "navbar.html" %}
+
+    <h1 class="home-title">彌子瑕</h1>
+
+    <div class="account-link index-actions">
+        <a href="{{url_for('login')}}">
+            <button type="button">Log In</button>
+        </a>
+        <a href="{{url_for('register')}}">
+            <button type="button">Register</button>
+        </a>
+    </div>
+
+    {% include "footer.html" %}
 </body>
 </html>
