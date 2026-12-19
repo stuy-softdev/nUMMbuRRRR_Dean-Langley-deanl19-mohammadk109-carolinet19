@@ -8,23 +8,23 @@
 <body>
     {% include "navbar.html" %}
 
-    {% for track in track_list %}
+    {%if track%}
         <figure>
             <audio controls src="{{ track['Preview'] }}"></audio>
         </figure>
-    {% endfor %}
-
-    <button id="play-btn" type="button">Play Clip</button>
-    
-    {%if error%}
-    <p class="error">{{error}}</p>
     {%endif%}
 
+    <button id="play-btn" type="button">Play Clip</button>
+
     <form method="POST">
-        <input type="text" name="playlist_input">
+        <input type="text" name="guess" placeholder="Guess the song">
         <button type="submit">Submit</button>
     </form>
 
-    {%include "footer.html"%}
+    {%if error%}
+        <p class="error">{{error}}</p>
+    {%endif%}
+
+    {% include "footer.html" %}
 </body>
 </html>
