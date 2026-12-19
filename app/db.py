@@ -2,8 +2,15 @@ import sqlite3
 
 DB_FILE = "music.db"
 
-def init_db():
-    # Creates the tables  they don't exist already
+def init_db() -> None:
+    """Create the database tables if they do not exist.
+
+    Parameters:
+        None
+
+    Returns:
+        None
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     c.execute("CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password TEXT)")
@@ -13,8 +20,15 @@ def init_db():
     db.commit()
     db.close()
 
-def get_user_id(username):
-    # Helper function to fetch a user_id given a username.
+def get_user_id(username: str) -> int | None:
+    """Fetch a user's ID by username.
+
+    Parameters:
+        username (str): Username to look up.
+
+    Returns:
+        int | None: The user's ID, or None if the user does not exist.
+    """
     db = sqlite3.connect(DB_FILE)
     db.row_factory = sqlite3.Row
     c = db.cursor()
@@ -26,8 +40,16 @@ def get_user_id(username):
     else:
         return None
 
-def add_user(username, password):
-    # Adds a user. Returns false if the username is already taken, returns true otherwise
+def add_user(username: str, password: str) -> bool:
+    """Add a user if the username is not already taken.
+
+    Parameters:
+        username (str): Username for the new account.
+        password (str): Password for the new account.
+
+    Returns:
+        bool: True if the user was added, otherwise False.
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     try:
@@ -39,8 +61,16 @@ def add_user(username, password):
     finally:
         db.close()
 
-def check_login(username, password):
-    # Returns the user_id if username/password match a user, returns None otherwise
+def check_login(username: str, password: str) -> int | None:
+    """Check a username and password against the users table.
+
+    Parameters:
+        username (str): Username to check.
+        password (str): Password to check.
+
+    Returns:
+        int | None: The matching user ID, or None if login fails.
+    """
     db = sqlite3.connect(DB_FILE)
     db.row_factory = sqlite3.Row
     c = db.cursor()
@@ -52,8 +82,17 @@ def check_login(username, password):
     else:
         return None
 
-def add_artist(name, country, picture_url):
-    # Adds an artist if they aren't saved yet, returns the artist_id
+def add_artist(name: str, country: str | None, picture_url: str | None) -> int:
+    """Add an artist if needed and return its ID.
+
+    Parameters:
+        name (str): Artist name.
+        country (str | None): Artist country, if known.
+        picture_url (str | None): Artist picture URL, if known.
+
+    Returns:
+        int: The existing or newly created artist ID.
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     c.execute("SELECT artist_id FROM artists WHERE name = ?", (name,))
@@ -68,24 +107,50 @@ def add_artist(name, country, picture_url):
     db.close()
     return artist_id
 
-'''
-data should be formatted in the following manner:
-    data[0] - artist_name
-    data[1] - title
-    data[2] - preview url
-    data[3] - lyrics
-'''
-def add_song(data: list[str]) -> None:
-    # Adds the song to the db, and if the artist is new, we also add it
+def add_song(data: list[str] | dict[str, str]) -> None:
+    """Add a song and its artist to the database.
+
+    Parameters:
+        data (list[str] | dict[str, str]): Song data. Lists use
+            [artist_name, title, preview_url, lyrics]. Dictionaries may use
+            the API keys Track_name, Artist_name, Preview, Art and optional lyrics.
+
+    Returns:
+        None
+    """
+    if isinstance(data, dict):
+        artist_name = data.get("Artist_name") or data.get("artist_name") or data.get("name")
+        title = data.get("Track_name") or data.get("title")
+        preview_url = data.get("Preview") or data.get("preview_url")
+        lyrics = data.get("lyrics") or ""
+        picture_url = data.get("Art") or data.get("picture_url")
+    else:
+        artist_name = data[0]
+        title = data[1]
+        preview_url = data[2]
+        lyrics = data[3]
+        picture_url = None
+
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    artist_id = add_artist(data[0], None, None)
-    insert_song(data[0], data[1], data[3], data[2])
-    c.execute("UPDATE songs SET artist_id = ? WHERE title = ? AND artist_id IS NULL", (artist_id, data[1]))
+    artist_id = add_artist(artist_name, None, picture_url)
+    insert_song(artist_name, title, lyrics, preview_url)
+    c.execute("UPDATE songs SET artist_id = ? WHERE title = ? AND artist_id IS NULL", (artist_id, title))
     db.commit()
     db.close()
 
-def insert_song(artist_name, title, lyrics, preview_url):
+def insert_song(artist_name: str, title: str, lyrics: str, preview_url: str) -> bool | None:
+    """Insert a song row.
+
+    Parameters:
+        artist_name (str): Artist name (used by add_song to associate the artist).
+        title (str): Song title.
+        lyrics (str): Song lyrics.
+        preview_url (str): URL for the song preview.
+
+    Returns:
+        bool | None: False on an integrity error; otherwise None.
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     try:
@@ -96,8 +161,15 @@ def insert_song(artist_name, title, lyrics, preview_url):
     finally:
         db.close()
 
-def get_song(song_id):
-    # Returns a dictionary with the song/artist info, returns none if it doesn't exist
+def get_song(song_id: int) -> dict | None:
+    """Fetch a song and its artist information.
+
+    Parameters:
+        song_id (int): ID of the song to fetch.
+
+    Returns:
+        dict | None: Song and artist details, or None if the song does not exist.
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     c.execute("""
@@ -121,9 +193,15 @@ def get_song(song_id):
     else:
         return None
 
-def get_random_song(user_id=None):
-    # Returns a random song that the user hasn't already played
-    # Any song works if the user_id=None (the user isn't logged in)
+def get_random_song(user_id: int | None = None) -> dict | None:
+    """Fetch a random song, optionally excluding songs played by a user.
+
+    Parameters:
+        user_id (int | None): User ID used to exclude previously played songs.
+
+    Returns:
+        dict | None: A random song with artist details, or None if none is available.
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     if user_id is None:
@@ -141,16 +219,33 @@ def get_random_song(user_id=None):
     else:
         return None
 
-def add_round(user_id, song_id, guess, is_correct):
-    # Adds a round, filling in the time itself
+def add_round(user_id: int, song_id: int, guess: str, is_correct: int) -> None:
+    """Add one played round and use the database time for it.
+
+    Parameters:
+        user_id (int): ID of the user who played.
+        song_id (int): ID of the song guessed.
+        guess (str): The user's submitted guess.
+        is_correct (int): 1 if correct, otherwise 0.
+
+    Returns:
+        None
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     c.execute("INSERT INTO rounds (user_id, song_id, guess, is_correct, round_time) VALUES (?, ?, ?, ?, datetime('now'))", (user_id, song_id, guess, is_correct))
     db.commit()
     db.close()
 
-def get_rounds(user_id):
-    # Returns the users past guesses as a list of dictionaries
+def get_rounds(user_id: int) -> list[dict]:
+    """Fetch a user's past guesses in most-recent-first order.
+
+    Parameters:
+        user_id (int): ID of the user whose rounds to fetch.
+
+    Returns:
+        list[dict]: The user's past round records.
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     c.execute("""
@@ -172,8 +267,15 @@ def get_rounds(user_id):
         })
     return result
 
-def get_score(user_id):
-    # Returns the users score in a tuple in the form (number correct, number played)
+def get_score(user_id: int) -> tuple[int, int]:
+    """Calculate a user's score.
+
+    Parameters:
+        user_id (int): ID of the user whose score to calculate.
+
+    Returns:
+        tuple[int, int]: A tuple in the form (number correct, number played).
+    """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     c.execute("SELECT is_correct FROM rounds WHERE user_id = ?", (user_id,))
