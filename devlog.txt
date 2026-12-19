@@ -1,6 +1,9 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
-##### `carolineT -- 2026-12-18 2:48`
+##### `mohammadK -- 2026-12-19 10:44`
+Added some temporary css, made sure all the html somewhat worked, and made sure the fully merged serve.py actually works. Added a play button and made it so that songs get added to DB instead of tracklist (caching).
+
+##### `carolineT -- 2026-12-18 14:48`
 Reviewed db.py
 Worked on flask login
 
