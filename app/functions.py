@@ -1,5 +1,6 @@
 import sqlite3
 from pathlib import Path
+import random
 
 DB_FILE: Path = Path("music.db")
 
@@ -58,3 +59,6 @@ def check_login(username: str, password: str) -> int | None:
         return row["user_id"]
     else:
         return None
+
+def get_random_track(tracklist):
+    return random.choice(tracklist)
