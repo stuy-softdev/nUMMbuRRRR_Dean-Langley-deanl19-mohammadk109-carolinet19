@@ -97,6 +97,7 @@ input[type="submit"]:hover {
     text-align: center;
     font-size: 64px;
     margin-top: 50px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 
 .home-buttons {
