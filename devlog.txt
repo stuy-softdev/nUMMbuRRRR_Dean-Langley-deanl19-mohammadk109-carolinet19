@@ -1,6 +1,10 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
 
+##### `carolineT -- 2026-12-19 14:03`
+Updated get_song() so that we check for when lyrics/preview is missing
+Made changes to getTracks() and get_random_song() to match these changes
+
 ##### `carolineT -- 2026-12-19 16:20`
 Added user_songs table to db so that each song is linked to the user that added it
 Added getTracks() and changed add_song() in db.py

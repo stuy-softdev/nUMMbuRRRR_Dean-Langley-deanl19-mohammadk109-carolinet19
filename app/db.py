@@ -176,7 +176,7 @@ def get_song(song_id: int) -> dict[str, str | None] | None:
         song_id (int): ID of the song to fetch.
 
     Returns:
-        dict[str, str | None] | None: Track data and lyrics, or None if the song does not exist.
+        dict[str, str | None] | None: Track data and lyrics, or None if the song does not exist or is missing lyrics or a preview.
     """
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
@@ -191,7 +191,10 @@ def get_song(song_id: int) -> dict[str, str | None] | None:
     row = c.fetchone()
     db.close()
     if row:
-        return dict(zip(("Track_name", "Artist_name", "Preview", "Art", "Lyrics"), row))
+        song = dict(zip(("Track_name", "Artist_name", "Preview", "Art", "Lyrics"), row))
+        if not song["Lyrics"] or not song["Lyrics"].strip() or not song["Preview"] or not song["Preview"].strip():
+            return None
+        return song
     else:
         return None
 
@@ -216,7 +219,9 @@ def getTracks(username: str) -> list[dict]:
 
     tracks = []
     for row in rows:
-        tracks.append(get_song(row[0]))
+        song = get_song(row[0])
+        if song is not None:
+            tracks.append(song)
     return tracks
 
 def get_random_song(user_id: int | None = None) -> dict | None:
@@ -231,11 +236,12 @@ def get_random_song(user_id: int | None = None) -> dict | None:
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     if user_id is None:
-        c.execute("SELECT song_id FROM songs ORDER BY RANDOM() LIMIT 1")
+        c.execute("SELECT song_id FROM songs WHERE TRIM(lyrics) != '' AND TRIM(preview_url) != '' ORDER BY RANDOM() LIMIT 1")
     else:
         c.execute("""
             SELECT song_id FROM songs
             WHERE song_id NOT IN (SELECT song_id FROM rounds WHERE user_id = ?)
+            AND TRIM(lyrics) != '' AND TRIM(preview_url) != ''
             ORDER BY RANDOM() LIMIT 1
         """, (user_id,))
     row = c.fetchone()
