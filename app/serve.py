@@ -96,13 +96,11 @@ def game():
             error = "Wrong! Try again."
 
     track = {"Preview": session["preview"]}
-
+    print("CURRENT PREVIEW:", session.get("preview"))
     return render_template(
         "game.html",
         track=track,
         error=error
-
-    print("CURRENT PREVIEW:", session.get("preview"))
     )
 
 
