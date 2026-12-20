@@ -62,7 +62,7 @@ def get_track(track_name: str, artist_name: str) -> dict[str, str] | None:
 def getLyrics(track_name: str, artist_name: str) -> str | None:
     response = requests.get(
         "https://lrclib.net/api/search",
-        params={"q": track_name},
+        params={"q": f"{ track_name } {artist_name}"},
         timeout=10,
     )
     response.raise_for_status()
@@ -70,6 +70,7 @@ def getLyrics(track_name: str, artist_name: str) -> str | None:
 
     # Declare lyrics here so it's in function scope
     lyrics: str = None
+    # print(search[0])
     for song in search:
         if(song['trackName'].casefold() == track_name.casefold()):
             if(lyrics is None):
@@ -81,4 +82,5 @@ def getLyrics(track_name: str, artist_name: str) -> str | None:
 
 if __name__ == "__main__":
     print(getLyrics("Buffer", "Empty old City"))
-    print(get_track_preview("Buffer", "Empty old City"))
+    print(getLyrics("overdose", "natori"))
+    print(getLyrics("speed", "natori"))

@@ -198,7 +198,7 @@ def get_song(song_id: int) -> dict[str, str | None] | None:
     else:
         return None
 
-def getTracks(username: str) -> list[dict]:
+def getTracks(username: str) -> list[dict[str, str]]:
     """Fetch every track a user has added.
 
     Parameters:
