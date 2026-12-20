@@ -55,7 +55,7 @@ def game():
 
     error = ""
 
-    tracklist = api.get_tracklist()
+    tracklist = api.get_track()
 
     if not tracklist:
         return render_template(
