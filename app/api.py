@@ -27,7 +27,7 @@ def cache_playlist(playlist: list[dict[str, str]]) -> None:
         # db.add_song(stuff)
 
 
-# Getting the track previews
+# Getting the track info
 
 def get_track(track_name: str, artist_name: str) -> dict[str, str] | None:
     response = requests.get(
@@ -62,7 +62,7 @@ def get_track(track_name: str, artist_name: str) -> dict[str, str] | None:
 def getLyrics(track_name: str, artist_name: str) -> str | None:
     response = requests.get(
         "https://lrclib.net/api/search",
-        params={"q": f"{ track_name } {artist_name}"},
+        params={"q": f"{ track_name.casefold() } { artist_name.casefold() }"},
         timeout=10,
     )
     response.raise_for_status()
@@ -71,13 +71,8 @@ def getLyrics(track_name: str, artist_name: str) -> str | None:
     # Declare lyrics here so it's in function scope
     lyrics: str = None
     # print(search[0])
-    for song in search:
-        if(song['trackName'].casefold() == track_name.casefold()):
-            if(lyrics is None):
-                lyrics = song['plainLyrics']
-            if(song['artistName'].casefold() == artist_name.casefold()):
-                lyrics = song['plainLyrics']
-                break
+    song = search[0]
+    if song is not None: lyrics = song['plainLyrics']
     return lyrics or None
 
 if __name__ == "__main__":

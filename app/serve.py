@@ -50,29 +50,51 @@ def game():
     if "username" not in session:
         return render_template('index.html')
     # Otherwise, load game
-    track_list = []
+    track_list: list[dict[str, Any]] = []
+
     error: str = ""
+    correct_answer: str = ""
 
     # Getting POST req (adding song)
     if request.method == "POST":
-        raw_input: str = request.form.get("playlist_input", "")
-        song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=2)]
-        if len(song_input) != 2 or not all(song_input):
-            error+="Input song name and artist name as so: \"Song, Artist\"\n"
-        track = api.get_track(song_input[0], song_input[1])
-        if track is None:
-            error+="Could not find that song and artist.\n"
-        print(f"Add this song to db: { track }")
-        db.add_song(track, session["user_id"])
+        if "song-guess" in request.form:
+            guess: str = request.form.get("song-guess", "").strip()
+            current_song: str = session.get("current_track_name", "")
+            if current_song and guess.casefold() == current_song.casefold():
+                correct_answer = current_song
+            elif current_song:
+                error += f"Wrong! The song was {current_song}.\n"
+        elif "playlist_input" in request.form:
+            raw_input: str = request.form.get("playlist_input", "")
+            song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=1)]
+            if len(song_input) != 2 or not all(song_input):
+                error += "Input song name and artist name as so: \"Song, Artist\"\n"
+            else:
+                track: dict[str, Any] | None = api.get_track(song_input[0], song_input[1])
+                if track is None:
+                    error += "Could not find that song and artist.\n"
+                else:
+                    print(f"Add this song to db: {track}")
+                    db.add_song(track, session["user_id"])
 
     # Load songs from db into track_list
     track_list = db.getTracks(session["username"])
     for track in track_list:
         print(track['Track_name'])
-    # This needs to be replaced with a function call that gets a random songs
-    random_track = functions.get_random_track(track_list)
 
-    return render_template("game.html", error=error, track_list=track_list, track=random_track)
+    # Pick a random track
+    random_track: dict[str, Any] = {"Preview": "", "Track_name": ""}
+    if track_list:
+        random_track = functions.get_random_track(track_list)
+        session["current_track_name"] = random_track["Track_name"]
+        print(f"This is the random track we picked: {random_track['Track_name']}")
+
+    return render_template(
+        "game.html",
+        track=random_track,
+        correctAnswer=correct_answer,
+        error=error,
+    )
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -90,7 +112,11 @@ def login():
             session.clear()
             session["user_id"] = user_id
             session["username"] = username
-            db.add_song(api.get_track("sunny", "yorushika"), session["user_id"])
+            track = api.get_track("Blank Space", "Taylor Swift")
+            if track is None:
+                app.logger.warning("Could not find Blank Space by Taylor Swift.")
+            else:
+                db.add_song(track, session["user_id"])
             return redirect(url_for("home"))
         return render_template("login.html", error="Incorrect username or password.", username=username)
 
