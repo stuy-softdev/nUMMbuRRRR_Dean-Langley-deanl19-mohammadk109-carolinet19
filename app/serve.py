@@ -51,21 +51,19 @@ def home():
 @app.route("/game", methods=["GET", "POST"])
 def game():
     if "username" not in session:
-        return render_template("index.html")
+        return redirect(url_for("index"))
 
     error = ""
 
-    tracklist = api.get_track()
-
-    if not tracklist:
-        return render_template(
-            "game.html",
-            track=None,
-            error="Could not load any songs. Please try again."
-        )
-
     if "answer" not in session:
-        track = functions.get_random_track(tracklist)
+        track = db.get_random_song(session["user_id"])
+
+        if track is None:
+            return render_template(
+                "game.html",
+                track=None,
+                error="No songs available. Please try again later."
+            )
 
         session["answer"] = track["Track_name"]
         session["preview"] = track["Preview"]
@@ -79,7 +77,17 @@ def game():
         elif guess.casefold() == session["answer"].casefold():
             error = "Correct! Loading another song."
 
-            track = functions.get_random_track(tracklist)
+            track = db.get_random_song(session["user_id"])
+
+            if track is None:
+                session.pop("answer", None)
+                session.pop("preview", None)
+
+                return render_template(
+                    "game.html",
+                    track=None,
+                    error="You've played every available song!"
+                )
 
             session["answer"] = track["Track_name"]
             session["preview"] = track["Preview"]
