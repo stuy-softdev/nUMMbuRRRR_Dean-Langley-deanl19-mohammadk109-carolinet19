@@ -26,6 +26,12 @@ app = Flask(__name__)
 app.secret_key = os.urandom(32)
 
 
+@app.before_request
+def check_api_keys():
+    if app.config.get("API_KEYS_ERROR"):
+        return render_template("error.html"), 503
+
+
 @app.route("/")
 def index():
     # If user is logged in, show the welcome/logout page
@@ -150,6 +156,11 @@ def register():
     return render_template("register.html")
 
 if __name__ == "__main__":
-    db.init_db()
+    app.config["API_KEYS_ERROR"] = not api.load_keys()
+    if app.config["API_KEYS_ERROR"]:
+        app.logger.error("Could not load API keys from the key file.")
+    else:
+        db.init_db()
+
     app.debug = True
     app.run()

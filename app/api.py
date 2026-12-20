@@ -11,6 +11,26 @@ import unicodedata
 # Modules
 import db
 
+# Keys and IDs
+jamendo_client_id: str = None
+jamendo_client_secret: str = None
+def load_keys() -> bool:
+    global jamendo_client_id, jamendo_client_secret
+
+    jamendo_client_id = None
+    jamendo_client_secret = None
+    try:
+        with open("keys/key0", "r", encoding="utf-8") as file:
+            keys = [line.strip() for line in file.read().splitlines()]
+    except (OSError, UnicodeError):
+        return False
+
+    if len(keys) != 2 or not all(keys):
+        return False
+
+    jamendo_client_id, jamendo_client_secret = keys
+    return True
+
 # Unicode normalize
 def universal_normalize(text: str) -> str:
     # 1. NFKC standardizes character widths, compatibility forms, and ligatures
