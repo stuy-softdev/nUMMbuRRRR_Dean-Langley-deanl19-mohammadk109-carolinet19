@@ -101,6 +101,8 @@ def game():
         "game.html",
         track=track,
         error=error
+
+    print("CURRENT PREVIEW:", session.get("preview"))
     )
 
 
