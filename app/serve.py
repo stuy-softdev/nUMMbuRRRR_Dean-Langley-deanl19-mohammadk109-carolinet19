@@ -26,6 +26,22 @@ app.secret_key = os.urandom(32)
 
 db.init_db()
 
+def get_fresh_track(user_id):
+    track = db.get_random_song(user_id)
+
+    if track is None:
+        return None
+    #updated preview url
+    fresh_track = api.get_track(
+        track["Track_name"],
+        track["Artist_name"]
+    )
+
+    if fresh_track is None or not fresh_track.get("Preview"):
+        return None
+
+    return fresh_track
+
 @app.route("/")
 def index():
     # If user is logged in, show the welcome/logout page
@@ -56,13 +72,13 @@ def game():
     error = ""
 
     if "answer" not in session:
-        track = db.get_random_song(session["user_id"])
+        track = get_fresh_track(session["user_id"])
 
         if track is None:
             return render_template(
                 "game.html",
                 track=None,
-                error="No songs available. Please try again later."
+                error="Could not load a song preview. Please try again."
             )
 
         session["answer"] = track["Track_name"]
@@ -77,7 +93,7 @@ def game():
         elif guess.casefold() == session["answer"].casefold():
             error = "Correct! Loading another song."
 
-            track = db.get_random_song(session["user_id"])
+            track = get_fresh_track(session["user_id"])
 
             if track is None:
                 session.pop("answer", None)
@@ -86,7 +102,7 @@ def game():
                 return render_template(
                     "game.html",
                     track=None,
-                    error="You've played every available song!"
+                    error="Could not load another song preview."
                 )
 
             session["answer"] = track["Track_name"]
@@ -96,7 +112,7 @@ def game():
             error = "Wrong! Try again."
 
     track = {"Preview": session["preview"]}
-    print("CURRENT PREVIEW:", session.get("preview"))
+
     return render_template(
         "game.html",
         track=track,
