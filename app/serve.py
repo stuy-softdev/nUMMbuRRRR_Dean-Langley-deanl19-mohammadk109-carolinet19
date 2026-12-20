@@ -69,7 +69,7 @@ def game():
     for track in track_list:
         print(track['Track_name'])
     # This needs to be replaced with a function call that gets a random songs
-    random_track = track_list[0]
+    random_track = get_random_track(track_list)
 
     return render_template("game.html", error=error, track_list=track_list, track=random_track)
 
