@@ -20,7 +20,7 @@ def load_keys() -> bool:
     jamendo_client_id = None
     jamendo_client_secret = None
     try:
-        with open("keys/key0", "r", encoding="utf-8") as file:
+        with open("app/keys/key0", "r", encoding="utf-8") as file:
             keys = [line.strip() for line in file.read().splitlines()]
     except (OSError, UnicodeError):
         return False
@@ -38,8 +38,41 @@ def universal_normalize(text: str) -> str:
     # 3. A second NFKC ensures any newly folded characters are also canonical
     return unicodedata.normalize('NFKC', unicodedata.normalize('NFKC', text).casefold())
 
-# Finding playlists from spotify
+# Getting a jamendo song
 
+def get_jamendo_song(song_id: int) -> dict[str, str] | None:
+    '''Fetch a song from jamendo.
+
+    Parameters:
+        song_id (int): the identification of a specific song
+
+    Returns:
+        dict[str, str] | None: track data formatted like the other track dicts,
+            or None if Jamendo returned no matching track
+    '''
+    url = "https://api.jamendo.com/v3.0/tracks/"
+    params = {
+        "client_id": jamendo_client_id,
+        "format": "json",
+        "id": song_id,
+        "audioformat": "mp32",  # Options: mp31 (96kbps), mp32 (VBR), ogg, flac
+    }
+    response = requests.get(url, params=params, timeout=10)
+    response.raise_for_status()
+    data = response.json()
+    results = data.get("results", [])
+    if not results:
+        return None
+
+    track = results[0]
+    return {
+        "Track_name": track["name"],
+        "Artist_name": track["artist_name"],
+        "Preview": track["audio"],
+        "Art": track["image"],
+    }
+
+# Adding stuff to db from a playlist
 
 def cache_playlist(playlist: list[dict[str, str]]) -> None:
     for entry in playlist:
