@@ -66,6 +66,8 @@ def game():
 
     # Load songs from db into track_list
     track_list = db.getTracks(session["username"])
+    for track in track_list:
+        print(track['Track_name'])
     # This needs to be replaced with a function call that gets a random songs
     random_track = track_list[0]
 

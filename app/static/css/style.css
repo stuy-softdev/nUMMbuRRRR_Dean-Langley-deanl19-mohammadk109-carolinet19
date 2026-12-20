@@ -186,3 +186,100 @@ form button {
     border-radius: 999px; /* Full pill shape */
     font-size: 0.875rem;
 }
+
+.play-button {
+    display: block;
+    min-width: 220px;
+    min-height: 64px;
+    margin: 30px auto;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-forms {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    width: min(100% - 32px, 960px);
+    margin: 0 auto;
+}
+
+.game-form {
+    box-sizing: border-box;
+    padding: 28px;
+    border: 2px solid #d6a5e5;
+    border-radius: 18px;
+    background: #f7effa;
+    text-align: center;
+    box-shadow: 0 8px 24px #160d2070;
+}
+
+.game-form h1,
+.game-form h2 {
+    margin: 0 0 12px;
+    color: #2e1c43;
+    font-size: 28px;
+}
+
+.game-form p {
+    min-height: 3em;
+    margin: 0 0 22px;
+    color: #50345d;
+    font-size: 17px;
+}
+
+.game-form form {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    text-align: left;
+}
+
+.game-form label {
+    color: #2e1c43;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.game-form input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 14px;
+    border: 2px solid #8a6598;
+    border-radius: 10px;
+    background: #fff;
+    color: #24172a;
+    font-size: 18px;
+}
+
+.game-form input[type="text"]:focus {
+    border-color: #6a357b;
+    outline: 3px solid #d6a5e5;
+    outline-offset: 2px;
+}
+
+.game-form button {
+    min-height: 54px;
+    border: 0;
+    background: #6a357b;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.game-form button:hover {
+    background: #512864;
+    box-shadow: none;
+}
+
+@media (max-width: 700px) {
+    .game-forms {
+        grid-template-columns: 1fr;
+        width: min(100% - 24px, 520px);
+    }
+
+    .game-form {
+        padding: 24px;
+    }
+}

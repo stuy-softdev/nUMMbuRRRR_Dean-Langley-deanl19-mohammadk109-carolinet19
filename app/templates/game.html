@@ -14,17 +14,39 @@
     </figure>
     {% endfor %} -->
 
-    <button id="play-btn" type="button">Play Clip</button>
+    <button id="play-btn" class="play-button" type="button">Play Clip</button>
 
-    <form method="POST">
-      <input type="text" name="song-guess" />
-      <button type="submit">Submit</button>
-    </form>
+    <main class="game-forms">
+      <section class="game-form" aria-labelledby="guess-title">
+        <h1 id="guess-title">Guess the song</h1>
+        <p>Listen to the clip, then enter the song title.</p>
+        <form method="POST">
+          <label for="song-guess">Song title</label>
+          <input
+            id="song-guess"
+            type="text"
+            name="song-guess"
+            placeholder="Type your guess"
+          />
+          <button type="submit">Submit guess</button>
+        </form>
+      </section>
 
-    <form method="POST">
-        <input type="text" name="playlist_input">
-        <button type="submit">Submit</button>
-    </form>
+      <section class="game-form" aria-labelledby="add-song-title">
+        <h2 id="add-song-title">Add a song to your playlist</h2>
+        <p>Enter a song and artist, separated by a comma.</p>
+        <form method="POST">
+          <label for="playlist-input">Song and artist</label>
+          <input
+            id="playlist-input"
+            type="text"
+            name="playlist_input"
+            placeholder="Song title, Artist"
+          />
+          <button type="submit">Add song</button>
+        </form>
+      </section>
+    </main>
 
     
     <script>
