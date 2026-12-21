@@ -7,6 +7,7 @@ from io import BytesIO
 import requests
 import time
 import unicodedata
+from pathlib import Path
 
 # Modules
 import db
@@ -20,7 +21,8 @@ def load_keys() -> bool:
     jamendo_client_id = None
     jamendo_client_secret = None
     try:
-        with open("app/keys/key0", "r", encoding="utf-8") as file:
+        key_path = Path(__file__).resolve().parent / "keys" / "key0"
+        with key_path.open("r", encoding="utf-8") as file:
             keys = [line.strip() for line in file.read().splitlines()]
     except (OSError, UnicodeError):
         return False

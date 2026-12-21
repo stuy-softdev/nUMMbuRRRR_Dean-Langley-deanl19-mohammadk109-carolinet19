@@ -7,15 +7,10 @@
 </head>
 
   <body>
-    <script src="static/js/main.js">
-      const tracksList ="{{track_list}}"
-    </script>
-    {% for track in track_list %}
-    <figure class="wrapper">
-      <audio controls class="audio" src="{{ track['Preview'] }}"></audio>
-    </figure>
-    {% endfor %}
-
+    <div class="intro-controls">
+      <button id="start-intro-btn" class="intro-start-button" type="button">Start Intro</button>
+      <p id="intro-status" aria-live="polite"></p>
+    </div>
     <h1 id="home-title" class="home-title">彌子瑕</h1>
 
     <div class="account-link index-actions">

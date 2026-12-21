@@ -1,5 +1,5 @@
 <div id="jamendo_song_card" class="music_card">
-    <img id="jamendo_cover" src="{{ jamendo_track['Art']}} " alt="Album Art">
+    <img id="jamendo_cover" src="{{ jamendo_track['Art'] }}" alt="Album Art">
     <p id="jamendo_song_name">{{ jamendo_track['Track_name'] }}</p>
     <p id="jamendo_artist_name">{{ jamendo_track['Artist_name'] }}</p>
     <button id="mute-btn" aria-label="Mute">
@@ -12,6 +12,6 @@
       </button>
 </div>
 <script>
-    const jamendoTrackLink = "{{ jamendo_track['Preview'] }}";
+    const jamendoTrackLink = {{ jamendo_track['Preview'] | tojson }};
 </script>
-<script src="static/js/audio.js"></script>
+<script src="{{ url_for('static', filename='js/audio.js') }}"></script>

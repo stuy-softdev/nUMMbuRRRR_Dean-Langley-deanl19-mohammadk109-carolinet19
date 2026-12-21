@@ -25,8 +25,11 @@
 // DEAN REMOVE THE ABOVE COMMENTS BUT DON'T GET RID OF WHAT'S IN THE BOTTOM
 
 document.addEventListener("DOMContentLoaded", () => {
-    const songCard = document.getElementById("jamend_song_card");
+    const songCard = document.getElementById("jamendo_song_card");
     const muteBtn = document.getElementById("mute-btn");
+    const introButton = document.getElementById("start-intro-btn");
+    const introTitle = document.getElementById("home-title");
+    const introStatus = document.getElementById("intro-status");
 
     if (!songCard || !muteBtn) return;
 
@@ -47,36 +50,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const audio = new Audio(jamendoTrackLink);
     audio.loop = true;
+    const hasIntro = Boolean(introButton && introTitle);
+    audio.muted = !hasIntro;
 
     // Helper to keep icon and accessibility label in sync
     function updateIcon() {
         const isSilent = audio.paused || audio.muted;
         muteBtn.innerHTML = isSilent ? mutedIcon : soundOnIcon;
-        muteBtn.setAttribute("aria-label", isSilent ? "Unmute" : "Mute");
+        muteBtn.setAttribute(
+            "aria-label",
+            audio.paused ? "Play audio" : audio.muted ? "Unmute" : "Mute"
+        );
     }
 
-    // Attempt autoplay on startup
-    audio.play()
-        .then(updateIcon)
-        .catch(() => {
-            // Show muted icon if browser blocks initial autoplay
-            updateIcon();
-            document.body.addEventListener("click", () => {
-                if (audio.paused) {
-                    audio.play().then(updateIcon);
-                }
-            }, { once: true });
-        });
+    function onPlaybackStarted() {
+        updateIcon();
+        if (hasIntro) {
+            introTitle.classList.add("intro-descending");
+            introButton.textContent = "Intro playing";
+            introButton.disabled = true;
+            introStatus.textContent = "";
+        }
+    }
 
-    // Toggle mute/play on button click
+    if (hasIntro) {
+        updateIcon();
+        introButton.addEventListener("click", () => {
+            audio.muted = false;
+            audio.play()
+                .then(onPlaybackStarted)
+                .catch((error) => {
+                    console.error("Unable to play the site intro.", error);
+                    introStatus.textContent = "The intro could not play. Click Start Intro to try again.";
+                    updateIcon();
+                });
+        });
+    } else {
+        audio.play()
+            .then(updateIcon)
+            .catch(() => {
+                console.info("Muted autoplay was blocked; use the audio button to start playback.");
+                updateIcon();
+            });
+        updateIcon();
+    }
+
     muteBtn.addEventListener("click", (event) => {
         event.stopPropagation();
 
         if (audio.paused) {
-            audio.play();
+            audio.muted = false;
+            audio.play()
+                .then(onPlaybackStarted)
+                .catch((error) => {
+                    console.error("Unable to play the Jamendo track.", error);
+                    updateIcon();
+                });
         } else {
             audio.muted = !audio.muted;
+            updateIcon();
         }
-        updateIcon();
     });
 });
