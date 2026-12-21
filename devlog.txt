@@ -1,5 +1,23 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `mohammadK -- 2026-12-20 21:43`
+Reporting on work done over the weekend:
+- Fixed serve.py's loading of index.html
+- Created various new html templates such as nav and footer
+- Implemented POST form handling
+- Added temp CSS
+- Fixed a bug where file paths worked on one machine but not the other
+- Fixed lyric search so it searches both artist and song name
+- Added all the JS files that will be doing cool animations
+- Cleaned up various python functions by adding documentation and types
+- Added underlying API functionality for Jamendo API
+- Made songs loop once they're done
+- Made an audio.js that plays background music
+- Added background music to all the pages
+
+##### `carolineT -- 2026-12-19 14:03`
+Updated get_song() so that we check for when lyrics/preview is missing
+Made changes to getTracks() and get_random_song() to match these changes
 
 ##### `carolineT -- 2026-12-19 16:20`
 Added user_songs table to db so that each song is linked to the user that added it
