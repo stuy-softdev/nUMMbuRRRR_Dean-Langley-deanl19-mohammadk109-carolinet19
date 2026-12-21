@@ -1,5 +1,8 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `bryanL -- 2026-12-21 14:43`
+added error messages to game html, worked on /game in serve.py, and worked on functions.py, and other stuff i forgot to put in earlier
+
 ##### `mohammadK -- 2026-12-20 21:43`
 Reporting on work done over the weekend:
 - Fixed serve.py's loading of index.html
@@ -24,7 +27,19 @@ Added user_songs table to db so that each song is linked to the user that added 
 Added getTracks() and changed add_song() in db.py
 Updated devlog to reflect new db format
 
-##### `deanL` -- 2026-12-19 15:09
+##### `deanL` -- 2026-12-19 15:09Reporting on work done over the weekend:
+- Fixed serve.py's loading of index.html
+- Created various new html templates such as nav and footer
+- Implemented POST form handling
+- Added temp CSS
+- Fixed a bug where file paths worked on one machine but not the other
+- Fixed lyric search so it searches both artist and song name
+- Added all the JS files that will be doing cool animations
+- Cleaned up various python functions by adding documentation and types
+- Added underlying API functionality for Jamendo API
+- Made songs loop once they're done
+- Made an audio.js that plays background music
+- Added background music to all the pages
 minor changes to the design pdf
 
 ##### `deanL` -- 2026-12-19 15:05
