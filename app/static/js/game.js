@@ -17,6 +17,7 @@ if (prevAnswerData != -1) {
 // }
 
 aud = new Audio(trackLink);
+aud.loop = true;
 buttonNode = document.getElementById("play-btn");
 console.log(buttonNode);
 document.body.insertBefore(aud, buttonNode);
