@@ -25,6 +25,11 @@ import functions
 app = Flask(__name__)
 app.secret_key = os.urandom(32)
 
+# Jamendo songs
+Burnin_Star: int = 1378740
+The_Heat: int = 1309301
+Fashion: int = 2340419
+Wish_You_Were_Here: int = 1214935
 
 @app.before_request
 def check_api_keys():
@@ -36,25 +41,34 @@ def check_api_keys():
 def index():
     # If user is logged in, show the welcome/logout page
     if "username" in session:
-        return render_template('home.html')
+        jamendo_track: dict[str, str] | None = api.get_jamendo_song(The_Heat)
+        return render_template('home.html', jamendo_track=jamendo_track)
     else:
     # Otherwise, show the landing page with the Login / Create account buttons
-        return render_template('index.html')
+        jamendo_track: dict[str, str] | None = api.get_jamendo_song(Burnin_Star)
+        return render_template('index.html', jamendo_track=jamendo_track)
 
 @app.route("/home")
 def home():
     # If user is logged in
     if "username" in session:
-        return render_template('home.html')
+        jamendo_track: dict[str, str] | None = api.get_jamendo_song(The_Heat)
+        return render_template('home.html', jamendo_track=jamendo_track)
     else:
     # Otherwise, show the landing page with the Login / Create account buttons
-        return render_template('index.html')
+        jamendo_track: dict[str, str] | None = api.get_jamendo_song(Burnin_Star)
+        return render_template('index.html', jamendo_track=jamendo_track)
+
+def render_auth_page(template_name: str, **context: str):
+    jamendo_track = api.get_jamendo_song(Wish_You_Were_Here)
+    return render_template(template_name, jamendo_track=jamendo_track, **context)
 
 @app.route("/game", methods=["GET", "POST"])
 def game():
     # If user is logged in
     if "username" not in session:
-        return render_template('index.html')
+        jamendo_track: dict[str, str] | None = api.get_jamendo_song(Burnin_Star)
+        return render_template('index.html', jamendo_track=jamendo_track)
     # Otherwise, load game
     track_list: list[dict[str, Any]] = []
 
@@ -100,6 +114,7 @@ def game():
         track=random_track,
         correctAnswer=correct_answer,
         error=error,
+        jamendo_track=api.get_jamendo_song(The_Heat),
     )
 
 @app.route("/login", methods=["GET", "POST"])
@@ -110,7 +125,7 @@ def login():
         password = request.form.get("password", "")
 
         if not username or not password:
-            return render_template("login.html", error="Enter your username and password.", username=username)
+            return render_auth_page("login.html", error="Enter your username and password.", username=username)
 
         user_id = functions.check_login(username, password)
         if user_id is not None:
@@ -124,9 +139,9 @@ def login():
             else:
                 db.add_song(track, session["user_id"])
             return redirect(url_for("home"))
-        return render_template("login.html", error="Incorrect username or password.", username=username)
+        return render_auth_page("login.html", error="Incorrect username or password.", username=username)
 
-    return render_template("login.html")
+    return render_auth_page("login.html")
 
 
 @app.route("/logout")
@@ -143,17 +158,17 @@ def register():
         confirm_password = request.form.get("confirm_password", "")
 
         if not username or not password.strip() or not confirm_password:
-            return render_template("register.html", error="Fill in all fields.", username=username)
+            return render_auth_page("register.html", error="Fill in all fields.", username=username)
 
         if password != confirm_password:
-            return render_template("register.html", error="Passwords do not match.", username=username)
+            return render_auth_page("register.html", error="Passwords do not match.", username=username)
 
         if not functions.user_registered(username, password):
-            return render_template("register.html", error="This username already exists.", username=username)
+            return render_auth_page("register.html", error="This username already exists.", username=username)
 
         return redirect(url_for("login"))
 
-    return render_template("register.html")
+    return render_auth_page("register.html")
 
 if __name__ == "__main__":
     app.config["API_KEYS_ERROR"] = not api.load_keys()
