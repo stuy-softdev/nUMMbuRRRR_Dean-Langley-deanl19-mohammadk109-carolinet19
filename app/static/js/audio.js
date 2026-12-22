@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function onPlaybackStarted() {
         updateIcon();
         if (hasIntro) {
+            document.body.classList.add("is-playing");
             introTitle.classList.add("intro-descending");
             introButton.textContent = "Intro playing";
             introButton.disabled = true;
@@ -81,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 .then(onPlaybackStarted)
                 .catch((error) => {
                     console.error("Unable to play the site intro.", error);
-                    introStatus.textContent = "The intro could not play. Click Start Intro to try again.";
+                    introStatus.textContent = "The music could not play. Click the button to try again.";
                     updateIcon();
                 });
         });
