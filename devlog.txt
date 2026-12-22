@@ -1,5 +1,11 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `carolineT -- 2026-12-19 22:40`
+Entry for hw and also in class work for today
+- Polished function headers in the db
+- Wrote get_lyrics() to get the lyrics from the db
+- Updated serve.py and game.html to show the lyrics
+
 ##### `bryanL -- 2026-12-21 14:43`
 added error messages to game html, worked on /game in serve.py, and worked on functions.py, and other stuff i forgot to put in earlier
 

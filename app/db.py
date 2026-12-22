@@ -320,3 +320,28 @@ def get_score(user_id: int) -> tuple[int, int]:
         if(row[0] == 1):
             correct += 1
     return (correct, played)
+
+def get_lyrics(title: str, artist_name: str) -> str | None:
+    """Fetch the lyrics for a song by its title and artist.
+
+    Parameters:
+        title (str): Song title.
+        artist_name (str): Artist name.
+
+    Returns:
+        str | None: The song's lyrics, or None if the song is not saved.
+    """
+    db = sqlite3.connect(DB_FILE)
+    c = db.cursor()
+    c.execute("""
+        SELECT songs.lyrics
+        FROM songs
+        JOIN artists ON songs.artist_id = artists.artist_id
+        WHERE LOWER(songs.title) = LOWER(?) AND LOWER(artists.name) = LOWER(?)
+    """, (title, artist_name))
+    row = c.fetchone()
+    db.close()
+    if row:
+        return row[0]
+    else:
+        return None

@@ -13,6 +13,10 @@
             <audio controls src="{{ track['Preview'] }}"></audio>
         </figure>
     {%endif%}
+    {%if track and track['Lyrics']%}
+        <h2>Lyrics</h2>
+        <pre>{{ track['Lyrics'] }}</pre>
+    {%endif%}
 
     <button id="play-btn" class="play-button" type="button">Play Clip</button>
 

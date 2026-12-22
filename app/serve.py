@@ -101,6 +101,7 @@ def game():
 
         session["answer"] = track["Track_name"]
         session["preview"] = track["Preview"]
+        session["artist"] = track["Artist_name"]
 
     if request.method == "POST":
         guess = request.form.get("guess", "").strip()
@@ -125,11 +126,15 @@ def game():
 
             session["answer"] = track["Track_name"]
             session["preview"] = track["Preview"]
+            session["artist"] = track["Artist_name"]
 
         else:
             error = "Wrong! Try again."
 
-    track = {"Preview": session["preview"]}
+    track = {
+        "Preview": session["preview"],
+        "Lyrics": db.get_lyrics(session["answer"], session["artist"]),
+    }
 
     return render_template(
         "game.html",
