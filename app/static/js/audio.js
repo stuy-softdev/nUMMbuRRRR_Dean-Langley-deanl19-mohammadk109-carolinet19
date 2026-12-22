@@ -31,7 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const introTitle = document.getElementById("home-title");
     const introStatus = document.getElementById("intro-status");
 
-    if (!songCard || !muteBtn) return;
+    const hasIntro = Boolean(introButton && introTitle);
+    if ((!songCard || !muteBtn) && !hasIntro) return;
 
     // SVG Icons
     const soundOnIcon = `
@@ -50,11 +51,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const audio = new Audio(jamendoTrackLink);
     audio.loop = true;
-    const hasIntro = Boolean(introButton && introTitle);
     audio.muted = !hasIntro;
 
     // Helper to keep icon and accessibility label in sync
     function updateIcon() {
+        if (!muteBtn) return;
         const isSilent = audio.paused || audio.muted;
         muteBtn.innerHTML = isSilent ? mutedIcon : soundOnIcon;
         muteBtn.setAttribute(
@@ -95,6 +96,8 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         updateIcon();
     }
+
+    if (!muteBtn) return;
 
     muteBtn.addEventListener("click", (event) => {
         event.stopPropagation();
