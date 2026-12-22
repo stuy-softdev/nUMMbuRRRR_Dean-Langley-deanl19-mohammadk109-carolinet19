@@ -222,7 +222,7 @@ input[type="submit"]:hover {
 }
 
 .home-title.intro-descending {
-    animation: title-descend 3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: title-descend 12s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes title-descend {
@@ -496,12 +496,12 @@ form button {
 
 @media (prefers-reduced-motion: reduce) {
     .home-title.intro-descending {
-        animation-duration: 0.01ms;
+        animation-duration: 12000000ms;
     }
 
     .intro-controls,
     .index-page .home-title,
     .index-page .index-actions {
-        transition-duration: 0.01ms;
+        transition-duration: 12ms;
     }
 }
