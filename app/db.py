@@ -21,6 +21,7 @@ def init_db() -> None:
     artist_columns = {row[1] for row in c.execute("PRAGMA table_info(artists)").fetchall()}
     if "country" in artist_columns:
         c.execute("ALTER TABLE artists DROP COLUMN country")
+    add_user("anniejumpcannon", "Betelgeuse")
     db.commit()
     db.close()
 
