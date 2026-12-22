@@ -5,7 +5,7 @@
     </div>
     <p align="center">
         <br/>
-        <i>Dean, Ehan, Caroline, Bryan</i>
+        <i>Dean, Ehan, Caroline</i>
     <p>
 </div>
 
