@@ -84,66 +84,6 @@ def render_auth_page(template_name: str, **context: str):
 
 @app.route("/game", methods=["GET", "POST"])
 def game():
-    if "username" not in session:
-        return redirect(url_for("index"))
-
-    error = ""
-
-    if "answer" not in session:
-        track = get_fresh_track(session["user_id"])
-
-        if track is None:
-            return render_template(
-                "game.html",
-                track=None,
-                error="Could not load a song preview. Please try again."
-            )
-
-        session["answer"] = track["Track_name"]
-        session["preview"] = track["Preview"]
-        session["artist"] = track["Artist_name"]
-
-    if request.method == "POST":
-        guess = request.form.get("guess", "").strip()
-
-        if not guess:
-            error = "Enter a guess!"
-
-        elif guess.casefold() == session["answer"].casefold():
-            error = "Correct! Loading another song."
-
-            track = get_fresh_track(session["user_id"])
-
-            if track is None:
-                session.pop("answer", None)
-                session.pop("preview", None)
-
-                return render_template(
-                    "game.html",
-                    track=None,
-                    error="Could not load another song preview."
-                )
-
-            session["answer"] = track["Track_name"]
-            session["preview"] = track["Preview"]
-            session["artist"] = track["Artist_name"]
-
-        else:
-            error = "Wrong! Try again."
-
-    track = {
-        "Preview": session["preview"],
-        "Lyrics": db.get_lyrics(session["answer"], session["artist"]),
-    }
-
-    return render_template(
-        "game.html",
-        track=track,
-        error=error
-    )
-
-    jamendo_track: dict[str, str] | None = api.get_jamendo_song(Burnin_Star)
-    return render_template('index.html', jamendo_track=jamendo_track)
     # Otherwise, load game
     track_list: list[dict[str, Any]] = []
 
