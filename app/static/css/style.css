@@ -402,3 +402,254 @@ form button {
         animation-duration: 0.01ms;
     }
 }
+
+.home-page {
+    min-height: 100vh;
+    background-color: #2e1c43;
+}
+
+/* Two columns: welcome text on the left, playlist on the right. */
+
+.home-page .home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 36px;
+    align-items: start;
+    width: min(1120px, calc(100% - 48px));
+    margin: 42px auto 60px;
+}
+
+.home-page .welcome-section {
+    min-width: 0;
+    padding: 28px 8px;
+}
+
+.home-page .small-heading,
+.home-page .playlist-label {
+    margin: 0 0 10px;
+    color: #cbb5dc;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.home-page .welcome-section h1 {
+    margin: 12px 0;
+    color: #ffffff;
+    font-size: 48px;
+    line-height: 1.1;
+    text-align: left;
+}
+
+.home-page .welcome-description {
+    max-width: 520px;
+    margin: 0;
+    color: #e0d5e9;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.home-page .start-game-link {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    background-color: #76508f;
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home-page .start-game-link:hover {
+    background-color: #8962a2;
+}
+
+.home-page .how-it-works {
+    max-width: 500px;
+    margin-top: 55px;
+    padding: 18px 20px;
+    border: 1px solid #59466c;
+    border-radius: 7px;
+    background-color: #352644;
+}
+
+.home-page .how-it-works h2 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 19px;
+    text-align: left;
+}
+
+.home-page .how-it-works p {
+    margin: 0;
+    color: #d4c8df;
+    line-height: 1.5;
+}
+
+
+/* Playlist sidebar. */
+
+.home-page .playlist-panel {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #59466c;
+    border-radius: 8px;
+    background-color: #38294a;
+}
+
+.home-page .playlist-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.home-page .playlist-label {
+    margin-bottom: 4px;
+    font-size: 10px;
+}
+
+.home-page .playlist-heading h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 21px;
+    text-align: left;
+}
+
+.home-page .playlist-count {
+    display: inline-flex;
+    min-width: 25px;
+    height: 25px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border-radius: 5px;
+    background-color: #76508f;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.home-page .playlist-list {
+    max-height: 430px;
+    overflow-y: auto;
+}
+
+.home-page .playlist-track {
+    min-width: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid #59466c;
+}
+
+.home-page .track-details {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-page .track-art {
+    display: block;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    background-color: #59466c;
+    object-fit: cover;
+}
+
+.home-page .track-art-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e7d9f1;
+    font-size: 22px;
+}
+
+.home-page .track-text {
+    min-width: 0;
+}
+
+.home-page .track-text p {
+    overflow: hidden;
+    margin: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.home-page .track-title {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.home-page .track-artist {
+    margin-top: 3px !important;
+    color: #cbbbd8;
+    font-size: 11px;
+}
+
+.home-page .track-audio {
+    display: block;
+    width: 100%;
+    height: 32px;
+    margin-top: 7px;
+}
+
+.home-page .track-unavailable {
+    margin: 6px 0 0;
+    color: #cbbbd8;
+    font-size: 11px;
+}
+
+.home-page .playlist-empty {
+    padding: 22px 8px;
+    color: #d4c8df;
+    text-align: center;
+}
+
+.home-page .playlist-empty .empty-note {
+    margin: 0 0 6px;
+    color: #c49be3;
+    font-size: 27px;
+}
+
+.home-page .playlist-empty h3 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.home-page .playlist-empty p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+@media (max-width: 760px) {
+    .home-page .home-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        width: calc(100% - 28px);
+        margin: 25px auto 40px;
+    }
+
+    .home-page .welcome-section {
+        padding: 12px 4px;
+    }
+
+    .home-page .welcome-section h1 {
+        font-size: 38px;
+    }
+
+    .home-page .how-it-works {
+        margin-top: 30px;
+    }
+
+    .home-page .playlist-panel {
+        max-width: 440px;
+    }
+}

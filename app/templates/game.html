@@ -2,41 +2,44 @@
 <html>
   <head>
     <title>彌子瑕</title>
-    <link rel="stylesheet" href="static/css/style.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   </head>
 
   <body>
     {% include "navbar.html" %}
 
-    {%if track%}
-        <figure>
-            <audio controls src="{{ track['Preview'] }}"></audio>
-        </figure>
-    {%endif%}
+    {% if track %}
+      <figure>
+        <audio controls src="{{ track['Preview'] }}"></audio>
+      </figure>
+    {% endif %}
 
     <button id="play-btn" class="play-button" type="button">Play Clip</button>
 
     <form method="POST">
-        <input type="text" name="guess" placeholder="Guess the song">
-        <button type="submit">Submit</button>
+      <input type="text" name="guess" placeholder="Guess the song">
+      <button type="submit">Submit</button>
     </form>
 
-    {%if error%}
-        <p class="error">{{error}}</p>
-    {%endif%}
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
 
     <main class="game-forms">
       <section class="game-form" aria-labelledby="guess-title">
         <h1 id="guess-title">Guess the song</h1>
         <p>Listen to the clip, then enter the song title.</p>
+
         <form method="POST">
           <label for="song-guess">Song title</label>
+
           <input
             id="song-guess"
             type="text"
             name="song-guess"
             placeholder="Type your guess"
-          />
+          >
+
           <button type="submit">Submit guess</button>
         </form>
       </section>
@@ -44,27 +47,34 @@
       <section class="game-form" aria-labelledby="add-song-title">
         <h2 id="add-song-title">Add a song to your playlist</h2>
         <p>Enter a song and artist, separated by a comma.</p>
-        <form method="POST">
+
+        <form method="POST" action="{{ url_for('game') }}">
           <label for="playlist-input">Song and artist</label>
+
           <input
             id="playlist-input"
             type="text"
             name="playlist_input"
             placeholder="Song title, Artist"
-          />
+          >
+
           <button type="submit">Add song</button>
         </form>
       </section>
     </main>
 
-
     <script>
-      const trackLink = "{{ track['Preview'] }}";
-      const prevAnswerData = "{{ correctAnswer }}";
+      {% if track %}
+        const trackLink = {{ track['Preview'] | tojson }};
+      {% else %}
+        const trackLink = "";
+      {% endif %}
+
+      const prevAnswerData = {{ correctAnswer | default(-1) | tojson }};
       console.log("prevAnswerData:" + prevAnswerData);
-      //   const trackList = text.split(";");
     </script>
-    <script src="static/js/game.js"></script>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
 
     {% include "footer.html" %}
   </body>

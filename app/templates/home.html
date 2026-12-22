@@ -1,20 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Home Page</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
-    </head>
-<body>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | 彌子瑕</title>
+
+    <!-- Keep the original site styling and add the home-page layout. -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="home-page">
     {% include "navbar.html" %}
 
-    <h1>Welcome to the home page!</h1>
+    <main class="home-layout">
 
-    <a href="{{url_for('game')}}">
-        <button type="button">Play</button>
-    </a>
+        <section class="welcome-section">
+            <h1>Welcome!</h1>
 
-    {% include "jamendo_song_card.html" %}
+            <p class="welcome-description">
+                Listen to your favorite songs and see how many you can guess.
+            </p>
+
+            <a class="start-game-link" href="{{ url_for('game') }}">
+                Play the game
+            </a>
+
+            <section class="how-it-works">
+                <h2>How to play</h2>
+
+                <p>
+                    Start a round, listen to a short preview, and enter the song title.
+                    Your saved songs will stay in the playlist on the right.
+                </p>
+            </section>
+        </section>
+
+
+        <aside class="playlist-panel">
+
+            <div class="playlist-heading">
+                <div>
+                    <p class="playlist-label">YOUR SAVED SONGS</p>
+                    <h2>My playlist</h2>
+                </div>
+
+                <span class="playlist-count">{{ playlist|length }}</span>
+            </div>
+
+
+            <div class="playlist-list">
+
+                {% for track in playlist %}
+
+                    <article class="playlist-track">
+
+                        <div class="track-details">
+
+                            {% if track['Art'] %}
+                                <img
+                                    class="track-art"
+                                    src="{{ track['Art'] }}"
+                                    alt="Album cover for {{ track['Track_name'] }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <div class="track-art track-art-placeholder">
+                                    &#9835;
+                                </div>
+                            {% endif %}
+
+                            <div class="track-text">
+                                <p class="track-title">
+                                    {{ track['Track_name'] }}
+                                </p>
+
+                                <p class="track-artist">
+                                    {{ track['Artist_name'] }}
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        {% if track['Preview'] %}
+                            <audio class="track-audio" controls preload="none">
+                                <source src="{{ track['Preview'] }}" type="audio/mpeg">
+                                Your browser does not support audio playback.
+                            </audio>
+                        {% else %}
+                            <p class="track-unavailable">
+                                Preview unavailable
+                            </p>
+                        {% endif %}
+
+                    </article>
+
+                {% else %}
+
+                    <div class="playlist-empty">
+                        <p class="empty-note">&#9835;</p>
+                        <h3>No songs yet</h3>
+                        <p>Add a song from the game page and it will appear here.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </aside>
+
+    </main>
+
     {% include "footer.html" %}
 </body>
 </html>
