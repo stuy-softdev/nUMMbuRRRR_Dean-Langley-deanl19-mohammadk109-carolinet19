@@ -1,14 +1,16 @@
 <!doctype html>
 <html>
   <head>
+    <meta charset="UTF-8">
     <title>彌子瑕</title>
     <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
-    
-</head>
+  </head>
 
-  <body>
+  <body class="index-page">
+    <canvas id="audio-visualizer" class="audio-visualizer" aria-hidden="true"></canvas>
+    <!-- Clicking this button starts up the app -->
     <div class="intro-controls">
-      <button id="start-intro-btn" class="intro-start-button" type="button">Start Intro</button>
+      <button id="start-intro-btn" class="intro-start-button" type="button">CLICK TO START APP</button>
       <p id="intro-status" aria-live="polite"></p>
     </div>
     <h1 id="home-title" class="home-title">彌子瑕</h1>
@@ -22,7 +24,9 @@
       </a>
     </div>
 
-    {% include "jamendo_song_card.html" %}
-    {% include "footer.html" %}
+    <script>
+      const jamendoTrackLink = {{ jamendo_track['Preview'] | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/audio.js') }}"></script>
   </body>
 </html>

@@ -46,6 +46,14 @@ body {
     background-color: #2e1c43;
 }
 
+.index-page {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background: #000;
+}
+
 .navbar {
     display: flex;
     flex-wrap: wrap;
@@ -105,10 +113,14 @@ input[type="submit"]:hover {
 }
 
 .intro-controls {
-    display: grid;
-    justify-items: center;
-    gap: 8px;
-    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    margin: 0;
+    transition: opacity 500ms ease, visibility 500ms ease;
 }
 
 .intro-start-button {
@@ -118,6 +130,7 @@ input[type="submit"]:hover {
     color: #fff;
     font-size: 1rem;
     font-weight: bold;
+    padding: 16px 28px;
 }
 
 .intro-start-button:hover {
@@ -126,10 +139,61 @@ input[type="submit"]:hover {
 }
 
 #intro-status {
-    min-height: 1.25em;
+    position: absolute;
+    top: calc(50% + 48px);
     margin: 0;
     color: #ffd2d2;
     text-align: center;
+}
+
+.index-page .home-title,
+.index-page .index-actions {
+    position: relative;
+    z-index: 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.index-page .home-title {
+    margin-top: 50px;
+}
+
+.index-page.is-playing .home-title,
+.index-page.is-playing .index-actions {
+    visibility: visible;
+    opacity: 1;
+}
+
+.index-page.is-playing .intro-controls {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.index-page #jamendo_song_card {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.index-page.is-playing #jamendo_song_card {
+    visibility: visible;
+    opacity: 1;
+}
+
+.index-page.is-playing {
+    animation: music-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes music-pulse {
+    from {
+        background-color: #000;
+    }
+
+    to {
+        background-color: #160c1b;
+    }
 }
 
 .home-title.intro-descending {
@@ -400,5 +464,11 @@ form button {
 @media (prefers-reduced-motion: reduce) {
     .home-title.intro-descending {
         animation-duration: 0.01ms;
+    }
+
+    .intro-controls,
+    .index-page .home-title,
+    .index-page .index-actions {
+        transition-duration: 0.01ms;
     }
 }
