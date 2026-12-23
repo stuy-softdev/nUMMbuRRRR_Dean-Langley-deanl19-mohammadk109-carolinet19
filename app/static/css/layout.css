@@ -44,7 +44,7 @@ th {
     gap: 24px;
     width: fit-content;
     max-width: 90%;
-    margin: 40px auto 24px;
+    margin: 60vh auto 70vh;
     padding: 12px 24px;
     background-color: var(--surface);
     border: 1px solid var(--border);
