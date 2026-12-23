@@ -7,7 +7,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .home-title.intro-descending {
-        animation-duration: 10000ms;
+        animation-duration: 15000ms;
     }
 
     .intro-controls,

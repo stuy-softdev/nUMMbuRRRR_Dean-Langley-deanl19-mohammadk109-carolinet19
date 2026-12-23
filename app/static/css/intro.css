@@ -156,7 +156,7 @@
 }
 
 .home-title.intro-descending {
-    animation: title-descend 10s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: title-descend 15s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes title-descend {

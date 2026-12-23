@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const audio = new Audio(jamendoTrackLink);
     audio.loop = true;
-    audio.muted = !hasIntro;
+    audio.muted = false;
 
     // Helper to keep icon and accessibility label in sync
     function updateIcon() {
@@ -75,11 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             window.setTimeout(() => {
                 introTitle.classList.add("title-bold");
-            }, 10000);
+            }, 15000);
 
             window.setTimeout(() => {
                 document.body.classList.add("actions-ready");
-            }, 10500);
+            }, 15500);
         }
     }
 
@@ -98,8 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
         audio.play()
             .then(updateIcon)
-            .catch(() => {
-                console.info("Muted autoplay was blocked; use the audio button to start playback.");
+            .catch((error) => {
+                console.info("Audible autoplay was blocked; use the audio button to start playback.", error);
                 updateIcon();
             });
         updateIcon();
