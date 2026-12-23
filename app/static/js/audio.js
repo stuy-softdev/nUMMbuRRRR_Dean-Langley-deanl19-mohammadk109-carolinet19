@@ -75,11 +75,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             window.setTimeout(() => {
                 introTitle.classList.add("title-bold");
-            }, 12000);
+            }, 10000);
 
             window.setTimeout(() => {
                 document.body.classList.add("actions-ready");
-            }, 12500);
+            }, 10500);
         }
     }
 

@@ -33,9 +33,8 @@
 }
 
 .intro-start-button {
-    border: 1px solid var(--pink);
-    border-radius: 999px;
-    background: linear-gradient(135deg, #68456f, #365983);
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgba(104, 69, 111, 0.2), rgba(54, 89, 131, 0.2));
     color: var(--text);
     font-size: 1rem;
     font-weight: bold;
@@ -55,9 +54,24 @@
     text-align: center;
 }
 
-.index-page .home-title,
-.index-page .index-actions {
+.index-page .home-title {
     position: relative;
+    z-index: 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.index-page .login {
+    position: left;
+    z-index: 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.index-page .register {
+    position: right;
     z-index: 1;
     visibility: hidden;
     opacity: 0;
@@ -70,6 +84,42 @@
 }
 
 .index-page.actions-ready .index-actions {
+    visibility: visible;
+    opacity: 1;
+}
+
+.index-page .account-link.login,
+.index-page .account-link.register {
+    position: absolute;
+    z-index: 1;
+    top: auto;
+    bottom: 12vh;
+    right: auto;
+    width: min(220px, 32vw);
+    margin: 0;
+    text-align: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.index-page .account-link.login {
+    left: 12vw;
+}
+
+.index-page .account-link.register {
+    right: 12vw;
+}
+
+.index-page .account-link.login button,
+.index-page .account-link.register button {
+    width: 100%;
+    min-height: 54px;
+    font-size: 20px;
+}
+
+.index-page.actions-ready .account-link.login,
+.index-page.actions-ready .account-link.register {
     visibility: visible;
     opacity: 1;
 }
@@ -106,7 +156,7 @@
 }
 
 .home-title.intro-descending {
-    animation: title-descend 12s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: title-descend 10s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes title-descend {
@@ -127,4 +177,20 @@
     justify-content: space-between;
     width: min(70%, 700px);
     margin: 60px auto 0;
+}
+
+@media (max-width: 700px) {
+    .index-page .account-link.login,
+    .index-page .account-link.register {
+        bottom: 8vh;
+        width: 36vw;
+    }
+
+    .index-page .account-link.login {
+        left: 8vw;
+    }
+
+    .index-page .account-link.register {
+        right: 8vw;
+    }
 }
