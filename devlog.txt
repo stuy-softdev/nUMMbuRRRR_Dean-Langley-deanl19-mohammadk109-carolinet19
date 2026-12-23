@@ -1,5 +1,17 @@
 **Each entry should begin with the following format: `firstL -- TIMESTAMP\n` ( _e.g._: `topherM -- 1999-12-31 23:59` )**
 
+##### `mohammadK -- 2026-12-23 01:06`
+Reporting on final batch of work:
+- Updated README with team
+- Updated requirements.txt
+- Added team images
+- Cleaned up and added documentation for api.py
+- Compartmentalized css into multiple different files
+- Made intro look nice
+- Play button is bigger and centered
+- Errors now load correctly (instead of crashing the flask app)
+- Songs no long loop, removing need for mute or pause button
+- Got rid of duplicate form in game.html
 
 ##### `carolineT -- 2026-12-19 14:41`
 - Added default user anniejumpcannon with password Betelgeuse
