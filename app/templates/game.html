@@ -5,24 +5,16 @@
     <link rel="stylesheet" href="static/css/style.css" />
   </head>
 
-  <body>
-    {% include "navbar.html" %} {%if track%}
-    <figure>
-      <audio controls src="{{ track['Preview'] }}"></audio>
-    </figure>
-    {%endif%}
+  <body class="game-page">
+    {% include "navbar.html" %}
+
     <canvas id="canvas" width="1" height="1"></canvas>
     {%if track and track['Lyrics']%}
-    <h2>Lyrics</h2>
-    <pre>{{ track['Lyrics'] }}</pre>
+      <h2>Lyrics</h2>
+      <pre>{{ track['Lyrics'] }}</pre>
     {%endif%}
 
     <button id="play-btn" class="play-button" type="button">Play Clip</button>
-
-    <form method="POST">
-      <input type="text" name="guess" placeholder="Guess the song" />
-      <button type="submit">Submit</button>
-    </form>
 
     {%if error%}
     <p class="error">{{error}}</p>
@@ -41,21 +33,6 @@
             placeholder="Type your guess"
           />
           <button type="submit">Submit guess</button>
-        </form>
-      </section>
-
-      <section class="game-form" aria-labelledby="add-song-title">
-        <h2 id="add-song-title">Add a song to your playlist</h2>
-        <p>Enter a song and artist, separated by a comma.</p>
-        <form method="POST">
-          <label for="playlist-input">Song and artist</label>
-          <input
-            id="playlist-input"
-            type="text"
-            name="playlist_input"
-            placeholder="Song title, Artist"
-          />
-          <button type="submit">Add song</button>
         </form>
       </section>
     </main>
