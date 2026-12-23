@@ -23,7 +23,7 @@ body {
     flex-direction: column;
     font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
     margin: 8px;
-    height: 150vh;
+    height: 100vh;
     background: radial-gradient(ellipse at top, #17182c 0%, var(--page-bg) 58%);
 }
 
