@@ -12,11 +12,15 @@
     {% include "navbar.html" %}
 
     <h1>Welcome to the home page!</h1>
+    <div class="home-buttons" id="play-button">
+      <a href="{{url_for('game')}}">
+        <button type="button">Play</button>
+      </a>
+    </div>
 
-    <a href="{{url_for('game')}}">
-      <button type="button">Play</button>
-    </a>
-
+    {%if error%}
+      <p class="error">{{error}}</p>
+    {%endif%}
     <section class="game-form" aria-labelledby="add-song-title">
       <h2 id="add-song-title">Add a song to your playlist</h2>
       <p>Enter a song and artist, separated by a comma.</p>
