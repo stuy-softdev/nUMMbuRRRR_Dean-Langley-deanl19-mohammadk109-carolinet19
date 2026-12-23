@@ -11,10 +11,69 @@
 
 ## The team:
 
-## 彌子瑕(mizixia)
-Music discovery and trivia games are often locked behind paid subscriptions, complex accounts, or rigid playlists that do not let groups play together casually. For music fans, musicians, or group leaders running an ice-breaker, there is no lightweight web app that combines short audio clips, lyrics, and artist background into a quick guessing loop while tracking personal progress over time.
+<div class="the_team" align="center">
+  <table>
+    <!-- Dean -->
+    <tr>
+      <td width="400" align="right">
+        <h3>Dean Micheal Langley</h3>
+        <p><strong>Role:</strong></p>
+        <p><i>
+            Project Manager!!!<br/>
+            Also js whiz
+        </i></p>
+        <p>Side kick: Emmie</p>
+        <p>
+          <a href="https://github.com/dire-axolotl">GitHub</a>
+        </p>
+      </td>
+      <td width="220" align="center">
+        <img src="imgs/Dean-Langley_Emmie.png" alt="Dean Micheal Langley" />
+      </td>
+    </tr>
+    <!-- Ehan (me) -->
+    <tr>
+      <td width="220" align="center">
+        <img src="imgs/Mohammad-Ehan-Khan_Phi.jpg" alt="Mohammad Ehan Khan" />
+      </td>
+      <td width="400" align="left">
+        <h3>Mohammad (Ehan) Khan</h3>
+        <p><strong>Role:</strong></p>
+        <p><i>
+            API & Back-end guy<br/>
+            CSS nerd
+        </i></p>
+        <p>Side kick: Phi</p>
+        <p>
+          <a href="https://github.com/eHan-2557">GitHub</a>
+        </p>
+      </td>
+    </tr>
+    <!-- Caroline -->
+    <tr>
+      <td width="400" align="left">
+        <h3>Caroline Tham</h3>
+        <p><strong>Role:</strong></p>
+        <p><i>
+            Database warden<br/>
+            Back-up back-end wizard
+        </i></p>
+        <p>Side kick: Red</p>
+        <p>
+          <a href=https://github.com/ctham13>GitHub</a>
+        </p>
+      </td>
+      <td width="220" align="center">
+        <img src="imgs/Caroline-Tham_Red.jpg" alt="Caroline Tham" />
+      </td>
+    </tr>
+  </table>
+</div>
 
-Our app solves this by pairing Deezer (song clips, titles, and artist photos), LRCLIB (lyrics), and MusicBrainz (artist country info) inside a Flask and SQLite web app. Players can hear a clip, submit a guess (with forgiving text normalization handled server-side), learn details about the artist afterward, and—when logged in via Flask sessions—view past rounds and scores to track improvement.
+## 彌子瑕(mizixia)
+Music discovery and trivia games are often locked behind paid subscriptions, complex accounts, or rigid playlists that do not let groups play together casually. For music fans, musicians, or group leaders running an ice-breaker, there is no lightweight web app that combines short audio clips, lyrics, and a customizable song library into a quick guessing game.
+
+Our app solves this by pairing Deezer (song clips and artist artwork), LRCLIB (lyrics), and Jamendo (background music) inside a Flask and SQLite web app. Players can create an account, add songs to a personal playlist by entering a title and artist, then hear a random clip and submit a guess. The game shows whether the answer is correct, while the app stores each user's songs and lyrics for later rounds.
 
 ## Install guide
 ### First, clone the repository and load the requirements into a python virtual environment
