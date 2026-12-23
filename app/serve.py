@@ -68,24 +68,24 @@ def index():
 
 @app.route("/home", methods=["GET", "POST"])
 def home():
+    error: str = ""
     if request.method == "POST":
-        if "playlist_input" in request.form:
-                raw_input: str = request.form.get("playlist_input", "")
-                song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=1)]
-                if len(song_input) != 2 or not all(song_input):
-                    error += "Input song name and artist name as so: \"Song, Artist\"\n"
-                else:
-                    track: dict[str, Any] | None = api.get_track(song_input[0], song_input[1])
-                    if track is None:
-                        error += "Could not find that song and artist.\n"
-                    else:
-                        print(f"Add this song to db: {track}")
-                        db.add_song(track, session["user_id"])  
+        raw_input: str = request.form.get("playlist_input", "")
+        song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=1)]
+        if len(song_input) != 2 or not all(song_input):
+            error += "Input song name and artist name as so: \"Song, Artist\"\n"
+        else:
+            track: dict[str, Any] | None = api.get_track(song_input[0], song_input[1])
+            if track is None:
+                error += "Could not find that song and artist.\n"
+            else:
+                print(f"Add this song to db: {track}")
+                db.add_song(track, session["user_id"])
 
     # If user is logged in
     if "username" in session:
         jamendo_track: dict[str, str] | None = api.get_jamendo_song(The_Heat)
-        return render_template('home.html', jamendo_track=jamendo_track)
+        return render_template('home.html', jamendo_track=jamendo_track, error=error)
     else:
     # Otherwise, show the landing page with the Login / Create account buttons
         jamendo_track: dict[str, str] | None = api.get_jamendo_song(Burnin_Star)
@@ -109,26 +109,13 @@ def game():
 
     # Getting POST req (adding song)
     if request.method == "POST":
-        if "song-guess" in request.form:
-            guess: str = request.form.get("song-guess", "").strip()
-            current_song: str = session.get("current_track_name", "")
-            if current_song and guess.casefold() == current_song.casefold():
-                correct_answer = current_song
-            elif current_song:
-                error += f"Wrong! The song was {current_song}.\n"
-                correct_answer = "0"
-        elif "playlist_input" in request.form:
-            raw_input: str = request.form.get("playlist_input", "")
-            song_input: list[str] = [part.strip() for part in raw_input.split(",", maxsplit=1)]
-            if len(song_input) != 2 or not all(song_input):
-                error += "Input song name and artist name as so: \"Song, Artist\"\n"
-            else:
-                track: dict[str, Any] | None = api.get_track(song_input[0], song_input[1])
-                if track is None:
-                    error += "Could not find that song and artist.\n"
-                else:
-                    print(f"Add this song to db: {track}")
-                    db.add_song(track, session["user_id"])
+        guess: str = request.form.get("song-guess", "").strip()
+        current_song: str = session.get("current_track_name", "")
+        if current_song and guess.casefold() == current_song.casefold():
+            correct_answer = current_song
+        elif current_song:
+            error += f"Wrong! The song was {current_song}.\n"
+            correct_answer = "0"
 
     # Load songs from db into track_list
     track_list = db.getTracks(session["username"])
