@@ -24,6 +24,9 @@ import functions
 app = Flask(__name__)
 app.secret_key = os.urandom(32)
 
+#test account
+functions.user_registered("anniejumpcannon", "Betelgeuse")
+
 # Jamendo songs
 Burnin_Star: int = 1378740
 The_Heat: int = 1309301
