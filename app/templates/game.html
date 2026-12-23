@@ -6,27 +6,26 @@
   </head>
 
   <body>
-    {% include "navbar.html" %}
-
-    {%if track%}
-        <figure>
-            <audio controls src="{{ track['Preview'] }}"></audio>
-        </figure>
+    {% include "navbar.html" %} {%if track%}
+    <figure>
+      <audio controls src="{{ track['Preview'] }}"></audio>
+    </figure>
     {%endif%}
+    <canvas id="canvas" width="1" height="1"></canvas>
     {%if track and track['Lyrics']%}
-        <h2>Lyrics</h2>
-        <pre>{{ track['Lyrics'] }}</pre>
+    <h2>Lyrics</h2>
+    <pre>{{ track['Lyrics'] }}</pre>
     {%endif%}
 
     <button id="play-btn" class="play-button" type="button">Play Clip</button>
 
     <form method="POST">
-        <input type="text" name="guess" placeholder="Guess the song">
-        <button type="submit">Submit</button>
+      <input type="text" name="guess" placeholder="Guess the song" />
+      <button type="submit">Submit</button>
     </form>
 
     {%if error%}
-        <p class="error">{{error}}</p>
+    <p class="error">{{error}}</p>
     {%endif%}
 
     <main class="game-forms">
@@ -61,7 +60,7 @@
       </section>
     </main>
 
-
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
     <script>
       const trackLink = "{{ track['Preview'] }}";
       const prevAnswerData = "{{ correctAnswer }}";

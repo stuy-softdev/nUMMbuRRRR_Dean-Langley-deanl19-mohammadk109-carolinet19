@@ -1,20 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Home Page</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
-    </head>
-<body>
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='css/style.css')}}"
+    />
+  </head>
+  <body>
     {% include "navbar.html" %}
 
     <h1>Welcome to the home page!</h1>
 
     <a href="{{url_for('game')}}">
-        <button type="button">Play</button>
+      <button type="button">Play</button>
     </a>
 
-    {% include "jamendo_song_card.html" %}
-    {% include "footer.html" %}
-</body>
+    <section class="game-form" aria-labelledby="add-song-title">
+      <h2 id="add-song-title">Add a song to your playlist</h2>
+      <p>Enter a song and artist, separated by a comma.</p>
+      <form method="POST">
+        <label for="playlist-input">Song and artist</label>
+        <input
+          id="playlist-input"
+          type="text"
+          name="playlist_input"
+          placeholder="Song title, Artist"
+        />
+        <button type="submit">Add song</button>
+      </form>
+    </section>
+
+    {% include "jamendo_song_card.html" %} {% include "footer.html" %}
+  </body>
 </html>

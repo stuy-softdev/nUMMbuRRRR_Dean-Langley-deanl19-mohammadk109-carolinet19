@@ -1,14 +1,26 @@
 //first check previous answer data
 //we will also need to check the start button later
-if (prevAnswerData != -1) {
+if (prevAnswerData != "-1") {
   console.log(prevAnswerData);
   //check if its right or wrong 0 || 1
-  if (prevAnswerData == "True") {
+  if (prevAnswerData == "0") {
     //wrong display sad face or something
-    console.log("correct");
+    console.log("Wrong");
+    confetti(
+      {
+        colors: ["#c50d2a"],
+      },
+      0,
+    );
   } else {
     //right display happy
-    console.log("wrong");
+    confetti(
+      {
+        colors: ["#13f307"],
+      },
+      0,
+    );
+    console.log("Correct");
   }
 }
 
