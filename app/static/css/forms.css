@@ -1,0 +1,86 @@
+textarea {
+    display: block;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    font: inherit;
+}
+
+.form-error {
+    color: #f0a0c2;
+}
+
+button,
+select,
+textarea {
+    font-family: inherit;
+}
+
+input[type="password"] {
+    color: var(--text);
+    font-family: 'Arial', sans-serif;
+}
+
+input[type="text"] {
+    color: var(--text);
+}
+
+input[type="text"],
+input[type="password"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+button,
+input[type="submit"] {
+    color: var(--text);
+    background: linear-gradient(135deg, #784c80, #3f5e91);
+    border: 1px solid var(--blue);
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 10px 20px;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    box-shadow: 0 0 12px rgb(130 181 236 / 28%), inset 0 0 0 1px var(--pink);
+}
+
+form {
+    color: var(--text);
+    margin-top: 30px;
+}
+
+.form-row {
+    color: var(--text);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.form-row label {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: bold;
+    width: 180px;
+}
+
+.form-row input {
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 16px;
+    padding: 3px;
+}
+
+.form-row input:focus {
+    border-color: var(--blue);
+    outline: 2px solid rgb(130 181 236 / 35%);
+}
+
+form button {
+    font-size: 18px;
+    padding: 10px 20px;
+}

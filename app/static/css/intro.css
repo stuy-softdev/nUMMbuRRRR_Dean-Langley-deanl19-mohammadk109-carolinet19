@@ -1,0 +1,130 @@
+.index-page {
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #111528 0%, #080a12 72%, #05060b 100%);
+}
+
+.home-title {
+    text-align: center;
+    font-size: clamp(7rem, 24vw, 22rem);
+    line-height: 0.78;
+    margin: 12vh auto 0;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-weight: 400;
+    transition: font-weight 700ms ease, transform 700ms ease;
+}
+
+.home-title.title-bold {
+    font-weight: 900;
+    transform: scale(1.02);
+}
+
+.intro-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    margin: 0;
+    transition: opacity 500ms ease, visibility 500ms ease;
+}
+
+.intro-start-button {
+    border: 1px solid var(--pink);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #68456f, #365983);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 16px 28px;
+}
+
+.intro-start-button:hover {
+    background: linear-gradient(135deg, #805288, #426da2);
+    box-shadow: none;
+}
+
+#intro-status {
+    position: absolute;
+    top: calc(50% + 48px);
+    margin: 0;
+    color: #f0b3d7;
+    text-align: center;
+}
+
+.index-page .home-title,
+.index-page .index-actions {
+    position: relative;
+    z-index: 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.index-page.is-playing .home-title {
+    visibility: visible;
+    opacity: 1;
+}
+
+.index-page.actions-ready .index-actions {
+    visibility: visible;
+    opacity: 1;
+}
+
+.index-page.is-playing .intro-controls {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.index-page #jamendo_song_card {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.index-page.is-playing #jamendo_song_card {
+    visibility: visible;
+    opacity: 1;
+}
+
+.index-page.is-playing {
+    animation: music-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes music-pulse {
+    from {
+        background-color: #000;
+    }
+
+    to {
+        background-color: #160c1b;
+    }
+}
+
+.home-title.intro-descending {
+    animation: title-descend 12s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes title-descend {
+    from {
+        opacity: 0;
+        transform: translateY(-100px) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.index-actions {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    width: min(70%, 700px);
+    margin: 60px auto 0;
+}

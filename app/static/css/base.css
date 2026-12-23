@@ -1,0 +1,42 @@
+:root {
+    color-scheme: dark;
+    --page-bg: #090c16;
+    --surface: #121827;
+    --surface-raised: #1a2235;
+    --text: #f2f3fb;
+    --muted: #aab4c9;
+    --pink: #d98ac3;
+    --blue: #82b5ec;
+    --border: #35415c;
+}
+
+* {
+    color: var(--text);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+body {
+    flex-direction: column;
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    margin: 8px;
+    background: radial-gradient(ellipse at top, #17182c 0%, var(--page-bg) 58%);
+}
+
+a {
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+a:hover {
+    color: var(--pink);
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}

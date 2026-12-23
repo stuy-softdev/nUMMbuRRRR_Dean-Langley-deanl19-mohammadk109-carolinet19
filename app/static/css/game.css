@@ -1,0 +1,143 @@
+.play-button {
+    display: block;
+    min-width: 220px;
+    min-height: 64px;
+    margin: 30px auto;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-page {
+    background: radial-gradient(ellipse at top, #1b1630 0%, var(--page-bg) 65%);
+}
+
+.game-page > h1,
+.game-page > h2 {
+    color: var(--pink);
+    text-align: center;
+}
+
+.game-page figure {
+    width: min(100% - 32px, 960px);
+    margin: 24px auto 0;
+    text-align: center;
+}
+
+.game-page audio {
+    width: min(100%, 420px);
+    accent-color: var(--pink);
+}
+
+.game-page pre {
+    box-sizing: border-box;
+    width: min(100% - 32px, 960px);
+    margin: 0 auto 28px;
+    padding: 20px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgb(16 21 33 / 85%);
+    color: var(--muted);
+    font-family: inherit;
+    line-height: 1.6;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+.game-page .error {
+    width: fit-content;
+    margin: 16px auto;
+    padding: 10px 14px;
+    border: 1px solid rgb(240 160 194 / 45%);
+    border-radius: 10px;
+    color: #f0a0c2;
+    background: rgb(240 160 194 / 8%);
+}
+
+.game-forms {
+    display: grid;
+    grid-template-rows: repeat(1, minmax(0, 1fr));
+    gap: 28px;
+    width: min(100% - 32px, 960px);
+    margin: 0 auto;
+}
+
+.game-form {
+    box-sizing: border-box;
+    padding: 28px;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #151b2c, #101521);
+    text-align: center;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+}
+
+.game-form h1,
+.game-form h2 {
+    margin: 0 0 12px;
+    color: var(--pink);
+    font-size: 28px;
+}
+
+.game-form p {
+    min-height: 3em;
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.game-form form {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    text-align: left;
+}
+
+.game-form label {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.game-form input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #0b1020;
+    color: var(--text);
+    font-size: 18px;
+}
+
+.game-form input[type="text"]:focus {
+    border-color: var(--blue);
+    outline: 3px solid rgb(217 138 195 / 45%);
+    outline-offset: 2px;
+}
+
+.game-form button {
+    min-height: 54px;
+    border: 1px solid var(--pink);
+    background: linear-gradient(135deg, #68456f, #365983);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.game-form button:hover {
+    background: linear-gradient(135deg, #805288, #426da2);
+    box-shadow: none;
+}
+
+@media (max-width: 700px) {
+    .game-forms {
+        grid-template-columns: 1fr;
+        width: min(100% - 24px, 520px);
+    }
+
+    .game-form {
+        padding: 24px;
+    }
+}

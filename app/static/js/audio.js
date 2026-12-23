@@ -72,6 +72,14 @@ document.addEventListener("DOMContentLoaded", () => {
             introButton.textContent = "Intro playing";
             introButton.disabled = true;
             introStatus.textContent = "";
+
+            window.setTimeout(() => {
+                introTitle.classList.add("title-bold");
+            }, 12000);
+
+            window.setTimeout(() => {
+                document.body.classList.add("actions-ready");
+            }, 12500);
         }
     }
 
